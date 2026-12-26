@@ -4,7 +4,7 @@ Read the matching entry. All tuning values are starting points. Use seconds for 
 
 ## 09 Low camera
 
-**Read** The near surface occupies more of the image and little of the top of the subject is visible. Use this for proximity, then compare perceived speed at two heights.
+**Read** The near surface occupies more of the image and little of the top of the subject is visible. Compare the roof and near markings both at speed and at rest. The viewpoint may lower only during a burst.
 
 **Drive** Choose a target eye height above the local ground. Ease toward it while retaining forward visibility. Compare with the same lens. Skip the height change in locked shots. Avoid reactions to tiny surface bumps. A higher viewpoint can reveal more ground texture.
 
@@ -18,7 +18,7 @@ Read the matching entry. All tuning values are starting points. Use seconds for 
 
 ## 10 Dynamic FOV
 
-**Read** Framing widens on a burst, then returns to the previous view. A smaller subject alone cannot distinguish a lens change from increased camera distance.
+**Read** Framing widens on a burst, then returns to the previous view. Compare apparent size and center position separately. A smaller subject alone cannot distinguish a lens change from increased camera distance.
 
 **Drive** Read the user's current base lens. Drive `targetAngle = baseAngle + maxDelta*u` on one specified axis and damp the offset in seconds. Suspend it during precise aiming or a lens override. For an orthographic camera, vary visible span instead. Restore the base on exit.
 
@@ -46,7 +46,7 @@ Read the matching entry. All tuning values are starting points. Use seconds for 
 
 ## 14 Dynamic camera shake
 
-**Read** The world and subject vibrate together. Check if the stimulus is rough ground, high speed or a single impulse. A buzz in one attachment belongs to secondary motion.
+**Read** The world and subject vibrate together. Track rapid translation separately from slower roll over the same turn. Check if the stimulus is rough ground, high speed or a single impulse. A buzz in one attachment belongs to secondary motion.
 
 **Drive** Sample continuous zero-centered noise at elapsed time times a frequency. Use `offset = noise * peak * u² * roughness * comfort` for travel. Give separate impacts their own decaying envelope. Sum only within the allowed amplitude. As the amplitude approaches zero, restore the exact base pose.
 

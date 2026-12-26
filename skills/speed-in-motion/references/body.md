@@ -4,7 +4,7 @@ Read the matching entry. All tuning values are starting points. Use seconds for 
 
 ## 01 Stretch
 
-**Read** A flexible body elongates along travel, compresses on the other axes and briefly recoils on a stop. For rigid props, transfer the accent to a suspension or flexible part.
+**Read** A flexible body elongates along travel, compresses on the other axes and briefly recoils on a stop. Check its solid core at more than one acceleration. A soft tail alone is ambiguous. For rigid props, transfer the accent to a suspension or flexible part.
 
 **Drive** Choose the ground tangent or launch direction. Use a short launch envelope E and a separate braking envelope B in [0,1]. Start with `s = clamp(1 + 0.20*E - 0.13*B, 0.8, 1.25)`. Return to 1. For sustained deformation, replace E with a limited speed fraction. Apply relative to authored scale.
 
@@ -46,11 +46,11 @@ Read the matching entry. All tuning values are starting points. Use seconds for 
 
 ## 08 Momentum & skidding
 
-**Read** Marks, slipping feet or a leaning body reveal braking. Establish whether the actual ground-relative stop distance is meant to change.
+**Read** Continued travel under braking, contact dust, marks, slipping feet or a leaning body can reveal inertia. Compare the actor with a ground mark before attributing screen drift to physics. Establish whether the actual ground-relative stop distance is meant to change.
 
 **Drive** By default read existing braking and slip. Use a contact-gated pulse from entry speed that fades with remaining slip. Keep all decoration at the actual contact. Only when a physical slide is requested, drive signed ground speed toward zero by at most `b*dt` per step, where b is positive braking acceleration.
 
-**2D** On braking, lower the pose and pin marks or particles to world contacts. For an authorized physical slide, use the controller's swept movement and stop at the first obstacle.
+**2D** Show the remaining travel on the braking path. Pin marks or dust to world contacts. A tracked camera can briefly let the body move forward in the frame and then recenter. Keep fixed cameras fixed. For an authorized physical slide, use the controller's swept movement and stop at the first obstacle.
 
 **3D** For wheels, compare signed ground speed with rolling speed (radius times angular velocity using a consistent sign). For a character, measure planted foot slip against the ground. Drive marks from slip and contact. Keep forces in the controller and tracks in the presentation layer.
 

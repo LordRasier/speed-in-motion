@@ -1,4 +1,4 @@
 interface:
   display_name: "Speed in Motion"
-  short_description: "Read and build speed cues in 2D and 3D games"
-  default_prompt: "Use $speed-in-motion to make this dash feel faster while preserving its timing and distance."
+  short_description: "Build 19 speed cues and two combined 2D and 3D examples"
+  default_prompt: "Use $speed-in-motion to choose a speed effect for this shot, then compare it with the same motion untreated."

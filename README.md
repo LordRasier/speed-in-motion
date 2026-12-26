@@ -4,17 +4,33 @@
 
 > Inspired by [**Daniel Davis’s animated study of speed in games**](https://lnkd.in/p/dqAuU93s). His side-by-side examples show how a single visual cue can change the feel of a movement.
 
-[Gallery](#explore-the-19-techniques) · [Install](#install) · [Try a prompt](#try-a-prompt) · [Acknowledgments](#acknowledgments) · [MIT License](LICENSE)
+**v0.3** · [21 animated examples](#21-animated-examples) · [Install](#install) · [Try a prompt](#try-a-prompt) · [Acknowledgments](#acknowledgments) · [MIT License](LICENSE)
 
-![Two cubes follow the same speed curve from 96 km/h to a stop and back. The right cube stretches, trails dust and bends an antenna as it moves.](media/comparison.gif)
+## 21 animated examples
 
-Both cubes follow the same path at the same speed. Watch the antenna when they brake, then follow the stripes along the bottom. The right side adds inertia and depth without changing the stopping time.
+Start with the two comparisons, then [explore the 19 techniques](#explore-the-19-techniques) one at a time. Each pair follows the same 64 m run in four seconds, reaching 96 km/h. The left side shows the baseline. The right side adds six visual cues.
+
+For a text-only walkthrough, see the [panel-by-panel study](skills/speed-in-motion/references/study.md).
+
+### Combined 2D
+
+![Two side views of the same run. On the right the cube stretches as it launches, trails dust and compresses as it brakes.](media/combined-2d.gif)
+
+Watch the cube itself as it accelerates. Its solid body widens before the trail grows. When the cube brakes, the antenna swings forward and the camera lets the cube move ahead in the frame.
+
+[Panel 09 · Build the 2D example](skills/speed-in-motion/references/combined.md#combined-2d) · Stretch, motion blur, secondary motion, dust trail, foreground motion and skidding.
+
+### Combined 3D
+
+![Two chase views of a cube on a winding road. On the right the view widens and banks, with subtle vibration, streaks and soft roadside posts.](media/combined-3d.gif)
+
+Follow the horizon through a bend. The slow tilt follows the turn. The quicker vibration fades as the cube slows. Compare the width of the view and the distance between the camera and the cube.
+
+[Panel 21 · Build the 3D example](skills/speed-in-motion/references/combined.md#combined-3d) · Dynamic FOV, camera lag, radial streaks, dynamic camera shake, camera banking and peripheral blur.
 
 ## Explore the 19 techniques
 
-Each loop lasts four seconds. Check the speed display to see which examples hold speed constant. Select any technique name for its 2D and 3D implementations, tuning values and verification steps.
-
-For a text-only guide, open [the skill index](skills/speed-in-motion/SKILL.md#decision-gates).
+Select a name to open its 2D and 3D instructions, tuning values and checks. Numbers below are technique IDs. The [panel map](skills/speed-in-motion/references/combined.md#panel-map) shows where each one appears in the original grid.
 
 ### Side view
 
@@ -30,27 +46,24 @@ For a text-only guide, open [the skill index](skills/speed-in-motion/SKILL.md#de
 
 | [05 Rotational smearing](skills/speed-in-motion/references/body.md#05-rotational-smearing) | [06 Foreground motion](skills/speed-in-motion/references/world.md#06-foreground-motion) |
 | --- | --- |
-| ![Spinning green spokes sweep into arcs inside a sharp black rim.](media/gallery/05-rotational-smearing.gif) | ![Striped posts in front of the cube sweep past distant markers.](media/gallery/06-foreground-motion.gif) |
-| Compare the spokes with the sharp rim. | Near posts race past distant markers. |
+| ![Spinning green spokes sweep into arcs inside a sharp black rim.](media/gallery/05-rotational-smearing.gif) | ![Stripes on the near rail pass faster than the track markings.](media/gallery/06-foreground-motion.gif) |
+| Compare the spokes with the sharp rim. | The rail scrolls faster than the track. |
 
 | [07 Object wake](skills/speed-in-motion/references/effects.md#07-object-wake) | [08 Momentum & skidding](skills/speed-in-motion/references/body.md#08-momentum--skidding) |
 | --- | --- |
-| ![Loose flecks lie on the road until the passing cube sends them flying.](media/gallery/07-object-wake.gif) | ![The cube tips forward and leaves dark skid marks while braking.](media/gallery/08-momentum-skidding.gif) |
-| Follow one fleck as the cube passes. | The cube tips onto its front corner. |
+| ![The cube sends resting squares and circles into the air.](media/gallery/07-object-wake.gif) | ![The braking cube advances with a dust plume before settling.](media/gallery/08-momentum-skidding.gif) |
+| Follow one shape as the cube passes. | Watch the slide and the brake dust. |
 
 ### Chase view
 
-Start with the reference camera and compare it with **09**. Both runs use the same speed and lens. In **10** the lens changes. In **11** the camera falls behind.
-
-| Reference · Chase camera | [09 Low camera](skills/speed-in-motion/references/camera.md#09-low-camera) |
+| [09 Low camera](skills/speed-in-motion/references/camera.md#09-low-camera) | What to watch |
 | --- | --- |
-| ![The camera follows the cube along a straight road at 48 km/h.](media/gallery/00-chase-camera.gif) | ![The same road at 48 km/h from a viewpoint close to the asphalt.](media/gallery/09-low-camera.gif) |
-| Watch the roof and the lane markings. | Less roof is visible from road level. |
+| ![The viewpoint drops closer to the asphalt as speed rises.](media/gallery/09-low-camera.gif) | Watch the roof disappear as the camera drops toward the road. Compare the same markings when the cube stops and the camera rises again. |
 
 | [10 Dynamic FOV](skills/speed-in-motion/references/camera.md#10-dynamic-fov) | [11 Camera lag](skills/speed-in-motion/references/camera.md#11-camera-lag) |
 | --- | --- |
 | ![The view widens as the cube accelerates and narrows as it brakes.](media/gallery/10-dynamic-fov.gif) | ![The cube pulls away from the camera before the camera catches up.](media/gallery/11-camera-lag.gif) |
-| The mountains and cube shrink together. | The gap grows. The mountains stay put. |
+| The cube shrinks but stays centered. | The gap grows. The mountains stay put. |
 
 | [12 Progressive spacing](skills/speed-in-motion/references/world.md#12-progressive-spacing) | [13 Radial streaks](skills/speed-in-motion/references/effects.md#13-radial-streaks) |
 | --- | --- |
@@ -86,6 +99,14 @@ Start with the reference camera and compare it with **09**. Both runs use the sa
 If you set `CODEX_HOME`, put the folder under `$CODEX_HOME/skills/`. Keep `agents/` and `references/` next to `SKILL.md`. The skill itself needs no packages or engine plug-ins.
 
 ## Try a prompt
+
+**Compare a combination with the original movement**
+
+```text
+Use $speed-in-motion to build Combined 2D for this character.
+Keep the same input, collision shape and stopping point. Show the original
+and treated runs together, then hide the blur so I can check the stretch.
+```
 
 **Tune a dash**
 
@@ -137,7 +158,7 @@ With a project available, Codex can implement the selected cues using its existi
 
 ## Acknowledgments
 
-Special thanks to **Daniel Davis** for [the original LinkedIn post and animated grid](https://www.linkedin.com/posts/daniel-%F0%9F%94%9Cgdc-davis-36670a410_okay-i-felt-this-would-be-a-good-quick-followup-share-7540522180590080002-379L/). The selection and order of the 19 techniques come from his study.
+Special thanks to **Daniel Davis** for [the original LinkedIn post and animated grid](https://www.linkedin.com/posts/daniel-%F0%9F%94%9Cgdc-davis-36670a410_okay-i-felt-this-would-be-a-good-quick-followup-share-7540522180590080002-379L/). His study inspired the 19 individual techniques and both combined examples.
 
 One detail worth revisiting is the row of small marks along the ground. They give your eye a way to measure travel even when the camera holds the subject still. That simple choice inspired the road markings and speed displays in this gallery.
 

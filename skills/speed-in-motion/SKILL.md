@@ -1,10 +1,10 @@
 ---
 name: speed-in-motion
-description: "Trigger: perceived speed, dash feel, braking weight or speed effects. Analyze references and implement movement cues for 2D and 3D games in any engine."
+description: "Analyze and implement perceived speed, dashes and braking in games. Use for individual cues, Combined 2D, Combined 3D or the 21-panel speed study."
 license: "MIT"
 metadata:
   author: "Unspecified"
-  version: "0.1"
+  version: "0.3"
 ---
 
 # Speed in Motion
@@ -21,19 +21,23 @@ Use for a motion reference, a named speed technique or a request to make travel,
 
 ## Decision Gates
 
+The study has **21 panels**. Keep the 19 individual technique IDs stable. For a panel number, use the [panel map](references/combined.md#panel-map) before opening a recipe. Treat a named combination as a request for its full layered example unless constraints rule out a layer.
+
 | What to change | Open only the relevant recipes |
 | --- | --- |
 | Body or inertia | [01 Stretch, 03 Secondary motion, 05 Rotational smearing, 08 Momentum & skidding](references/body.md) |
 | Trails and detail | [02 Motion blur, 04 Dust trail, 07 Object wake, 13 Radial streaks, 16 Peripheral blur](references/effects.md) |
 | View or follow | [09 Low camera, 10 Dynamic FOV, 11 Camera lag, 14 Dynamic camera shake, 15 Camera banking](references/camera.md) |
 | Pace and depth | [06 Foreground motion, 12 Progressive spacing, 17 Environmental compression, 18 Relative velocity, 19 Oncoming traffic](references/world.md) |
+| Combined 2D · panel 09 | [Side view · stretch, smear, antenna, dust, foreground and skid](references/combined.md#combined-2d) |
+| Combined 3D · panel 21 | [Chase view · lens, follow distance, banking, shake, peripheral blur and streaks](references/combined.md#combined-3d) |
 
 ## Execution Steps
 
-1. Identify the intended sensation, the moment it should peak and what must stay fixed. For footage, compare the subject, background and contact point before, during and after the event. Use the reference analysis guide below for ambiguous shots.
+1. Identify the intended sensation, the moment it should peak and what must stay fixed. For footage, compare the subject, background and contact point before, during and after the event. Check the leading and trailing edges, attachments, ground, foreground, lens, follow offset, roll and vibration independently. Recheck the launch and brake frames without the blurred fringe. Use the [21-panel checklist](references/study.md) for the original study.
 2. Honor named techniques. Otherwise select the smallest useful combination. If the camera locks onto the hero, check the background before increasing blur.
 3. For analysis, explain the evidence and stop. For implementation, inspect the target and use the execution guide below. Bind each cue to a measured signal, tune its onset and recovery, then build it using the project's native tools.
-4. Compare against the untreated motion. Test the chosen recipes alone and together, including rest and reversal.
+4. Compare against the untreated motion. For a combo, replay one input with each layer isolated and with the full stack. Disable each layer once at its trigger. Check rest, cuts and reversal. For an all-panel request, deliver both composites as separate examples alongside the 19 individual cues.
 
 ## Output Contract
 
