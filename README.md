@@ -2,11 +2,75 @@
 
 **A Codex skill for making movement feel faster, heavier or more responsive in 2D and 3D games.**
 
+> Inspired by [**Daniel Davis’s animated study of speed in games**](https://lnkd.in/p/dqAuU93s). His side-by-side examples show how a single visual cue can change the feel of a movement.
+
+[Gallery](#explore-the-19-techniques) · [Install](#install) · [Try a prompt](#try-a-prompt) · [Acknowledgments](#acknowledgments) · [MIT License](LICENSE)
+
 ![Two cubes follow the same speed curve from 96 km/h to a stop and back. The right cube stretches, trails dust and bends an antenna as it moves.](media/comparison.gif)
 
-Both cubes follow the same path at the same speed. Watch the antenna when they brake, then follow the stripes along the bottom. The right side adds a sense of inertia and depth without changing the time it takes to stop.
+Both cubes follow the same path at the same speed. Watch the antenna when they brake, then follow the stripes along the bottom. The right side adds inertia and depth without changing the stopping time.
 
-[Install](#install) · [Try a prompt](#try-a-prompt) · [Explore the 19 techniques](#explore-the-19-techniques) · [Read the skill](skills/speed-in-motion/SKILL.md)
+## Explore the 19 techniques
+
+Each loop lasts four seconds. Check the speed display to see which examples hold speed constant. Select any technique name for its 2D and 3D implementations, tuning values and verification steps.
+
+For a text-only guide, open [the skill index](skills/speed-in-motion/SKILL.md#decision-gates).
+
+### Side view
+
+| [01 Stretch](skills/speed-in-motion/references/body.md#01-stretch) | [02 Motion blur](skills/speed-in-motion/references/effects.md#02-motion-blur) |
+| --- | --- |
+| ![A square stretches horizontally at speed and springs back as it slows.](media/gallery/01-stretch.gif) | ![The cube leaves a soft horizontal streak that vanishes at rest.](media/gallery/02-motion-blur.gif) |
+| The cube gets longer and flatter while its base stays on the track. | Follow the trailing edge as the speed drops. |
+
+| [03 Secondary motion](skills/speed-in-motion/references/body.md#03-secondary-motion) | [04 Dust trail](skills/speed-in-motion/references/effects.md#04-dust-trail) |
+| --- | --- |
+| ![An antenna bends backward on launch and swings forward under braking.](media/gallery/03-secondary-motion.gif) | ![Puffs of dust rise from the track behind the cube as it travels.](media/gallery/04-dust-trail.gif) |
+| The tip keeps moving after the base changes direction. | Look for fine dust above the heavier grains. |
+
+| [05 Rotational smearing](skills/speed-in-motion/references/body.md#05-rotational-smearing) | [06 Foreground motion](skills/speed-in-motion/references/world.md#06-foreground-motion) |
+| --- | --- |
+| ![Spinning green spokes sweep into arcs inside a sharp black rim.](media/gallery/05-rotational-smearing.gif) | ![Striped posts in front of the cube sweep past distant markers.](media/gallery/06-foreground-motion.gif) |
+| Compare the spokes with the outline of the wheel. | Count how many near posts pass one distant marker. |
+
+| [07 Object wake](skills/speed-in-motion/references/effects.md#07-object-wake) | [08 Momentum & skidding](skills/speed-in-motion/references/body.md#08-momentum--skidding) |
+| --- | --- |
+| ![Loose flecks lie on the road until the passing cube sends them flying.](media/gallery/07-object-wake.gif) | ![The cube tips forward and leaves dark skid marks while braking.](media/gallery/08-momentum-skidding.gif) |
+| Pick a fleck ahead of the cube and follow it through the air. | Watch the front corner take the weight as the skid begins. |
+
+### Chase view
+
+Start with the reference camera and compare it with **09**. Both runs use the same speed and lens. In **10** the lens changes. In **11** the camera falls behind.
+
+| Reference · Chase camera | [09 Low camera](skills/speed-in-motion/references/camera.md#09-low-camera) |
+| --- | --- |
+| ![The camera follows the cube along a straight road at 48 km/h.](media/gallery/00-chase-camera.gif) | ![The same road at 48 km/h from a viewpoint close to the asphalt.](media/gallery/09-low-camera.gif) |
+| Use the roof and the lane markings as reference points. | Compare the near stripes and the visible roof with the reference. |
+
+| [10 Dynamic FOV](skills/speed-in-motion/references/camera.md#10-dynamic-fov) | [11 Camera lag](skills/speed-in-motion/references/camera.md#11-camera-lag) |
+| --- | --- |
+| ![The view widens as the cube accelerates and narrows as it brakes.](media/gallery/10-dynamic-fov.gif) | ![The cube pulls away from the camera before the camera catches up.](media/gallery/11-camera-lag.gif) |
+| Watch the mountains and cube change size together. | Watch the gap open while the mountains stay the same size. |
+
+| [12 Progressive spacing](skills/speed-in-motion/references/world.md#12-progressive-spacing) | [13 Radial streaks](skills/speed-in-motion/references/effects.md#13-radial-streaks) |
+| --- | --- |
+| ![Green road markings pass in increasingly close groups at 48 km/h.](media/gallery/12-progressive-spacing.gif) | ![Thin lines fan out near the frame edges while the center stays clear.](media/gallery/13-radial-streaks.gif) |
+| The gaps shrink, so more green marks pass each second. | Follow a stroke outward from the road toward the frame. |
+
+| [14 Dynamic camera shake](skills/speed-in-motion/references/camera.md#14-dynamic-camera-shake) | [15 Camera banking](skills/speed-in-motion/references/camera.md#15-camera-banking) |
+| --- | --- |
+| ![The whole road and cube vibrate at speed, then settle as the cube slows.](media/gallery/14-dynamic-camera-shake.gif) | ![The horizon tilts into each bend and levels on the straight.](media/gallery/15-camera-banking.gif) |
+| Compare the horizon with the steady speed display. | Watch the skyline roll as the road changes direction. |
+
+| [16 Peripheral blur](skills/speed-in-motion/references/effects.md#16-peripheral-blur) | [17 Environmental compression](skills/speed-in-motion/references/world.md#17-environmental-compression) |
+| --- | --- |
+| ![Fast roadside posts soften near the edges while the cube stays sharp.](media/gallery/16-peripheral-blur.gif) | ![Tall walls narrow the corridor and then open out again at a fixed speed.](media/gallery/17-environmental-compression.gif) |
+| Track a single post from the center to the edge. | Watch the gap beside the road while the cube keeps its size. |
+
+| [18 Relative velocity](skills/speed-in-motion/references/world.md#18-relative-velocity) | [19 Oncoming traffic](skills/speed-in-motion/references/world.md#19-oncoming-traffic) |
+| --- | --- |
+| ![A black cube catches and overtakes a slower blue car in the next lane.](media/gallery/18-relative-velocity.gif) | ![Orange cars face the cube and sweep past in the opposite lane.](media/gallery/19-oncoming-traffic.gif) |
+| The blue car moves forward but falls behind the cube. | Compare the closing speed with the blue car in technique 18. |
 
 ## Install
 
@@ -62,17 +126,6 @@ A side-view character can stretch briefly along its direction of travel. A rigid
 
 For the character, anchor the feet and scale the perpendicular axis by the reciprocal of the stretch. For the vehicle, keep the center clear so the player can see the next obstacle. In either case, replay the same input and check the final position and hit timing.
 
-## Explore the 19 techniques
-
-Each recipe describes what to look for, which signal drives it, how to implement it in 2D and 3D, and how to test the result.
-
-| If the problem is… | Start here | Techniques |
-| --- | --- | --- |
-| The body feels rigid or stops without weight | [Body motion](skills/speed-in-motion/references/body.md) | Stretch · Secondary motion · Rotational smearing · Momentum & skidding |
-| Movement leaves too little evidence behind | [Visual effects](skills/speed-in-motion/references/effects.md) | Motion blur · Dust trail · Object wake · Radial streaks · Peripheral blur |
-| The camera hides acceleration or turning | [Camera](skills/speed-in-motion/references/camera.md) | Low camera · Dynamic FOV · Camera lag · Dynamic camera shake · Camera banking |
-| The scene gives few clues about speed | [World and depth](skills/speed-in-motion/references/world.md) | Foreground motion · Progressive spacing · Environmental compression · Relative velocity · Oncoming traffic |
-
 ## How it adapts to your project
 
 The skill asks Codex to inspect your movement controller, camera projection, rendering tools and accessibility settings before choosing an effect. In an orthographic game, for example, a change in visible world span can suggest a wider view. It cannot reproduce the depth of a perspective lens.
@@ -82,6 +135,16 @@ With a project available, Codex can implement the selected cues using its existi
 > **A useful comparison**  
 > Replay one input with effects on and off. If the dash lands earlier, the stopping point moves or an obstacle becomes harder to see, check the implementation before adding another effect.
 
-## Inspiration
+## Acknowledgments
 
-The technique list draws on [Daniel Davis’s illustrated study of speed in games](https://lnkd.in/p/dqAuU93s). The animation above was created for this repository.
+Special thanks to **Daniel Davis** for [the original LinkedIn post and animated grid](https://www.linkedin.com/posts/daniel-%F0%9F%94%9Cgdc-davis-36670a410_okay-i-felt-this-would-be-a-good-quick-followup-share-7540522180590080002-379L/). The selection and order of the 19 techniques come from his study.
+
+One detail worth revisiting is the row of small marks along the ground. They give your eye a way to measure travel even when the camera holds the subject still. That simple choice inspired the road markings and speed displays in this gallery.
+
+The animations here were drawn and animated specifically for this project. The skill builds on Davis’s examples with engine-independent recipes, separate 2D and 3D guidance and checks you can run in your own game. [See the original study and thank Daniel on LinkedIn](https://lnkd.in/p/dqAuU93s).
+
+## License
+
+The skill, documentation and original animations in this repository are available under the [MIT License](LICENSE). Anyone can use, modify, share or sell them, including in commercial projects. Keep the copyright and permission notices with copies or substantial portions.
+
+Daniel Davis’s linked post and original artwork remain his own and are outside this license.

@@ -1,7 +1,7 @@
 ---
 name: speed-in-motion
 description: "Trigger: perceived speed, dash feel, braking weight or speed effects. Analyze references and implement movement cues for 2D and 3D games in any engine."
-license: "NOASSERTION"
+license: "MIT"
 metadata:
   author: "Unspecified"
   version: "0.1"
