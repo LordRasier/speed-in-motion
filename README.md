@@ -21,22 +21,22 @@ For a text-only guide, open [the skill index](skills/speed-in-motion/SKILL.md#de
 | [01 Stretch](skills/speed-in-motion/references/body.md#01-stretch) | [02 Motion blur](skills/speed-in-motion/references/effects.md#02-motion-blur) |
 | --- | --- |
 | ![A square stretches horizontally at speed and springs back as it slows.](media/gallery/01-stretch.gif) | ![The cube leaves a soft horizontal streak that vanishes at rest.](media/gallery/02-motion-blur.gif) |
-| The cube gets longer and flatter while its base stays on the track. | Follow the trailing edge as the speed drops. |
+| The cube gets longer and flatter at speed. | The trailing edge fades as the cube slows. |
 
 | [03 Secondary motion](skills/speed-in-motion/references/body.md#03-secondary-motion) | [04 Dust trail](skills/speed-in-motion/references/effects.md#04-dust-trail) |
 | --- | --- |
 | ![An antenna bends backward on launch and swings forward under braking.](media/gallery/03-secondary-motion.gif) | ![Puffs of dust rise from the track behind the cube as it travels.](media/gallery/04-dust-trail.gif) |
-| The tip keeps moving after the base changes direction. | Look for fine dust above the heavier grains. |
+| The antenna tip lags behind its base. | Fine dust hangs above heavier grains. |
 
 | [05 Rotational smearing](skills/speed-in-motion/references/body.md#05-rotational-smearing) | [06 Foreground motion](skills/speed-in-motion/references/world.md#06-foreground-motion) |
 | --- | --- |
 | ![Spinning green spokes sweep into arcs inside a sharp black rim.](media/gallery/05-rotational-smearing.gif) | ![Striped posts in front of the cube sweep past distant markers.](media/gallery/06-foreground-motion.gif) |
-| Compare the spokes with the outline of the wheel. | Count how many near posts pass one distant marker. |
+| Compare the spokes with the sharp rim. | Near posts race past distant markers. |
 
 | [07 Object wake](skills/speed-in-motion/references/effects.md#07-object-wake) | [08 Momentum & skidding](skills/speed-in-motion/references/body.md#08-momentum--skidding) |
 | --- | --- |
 | ![Loose flecks lie on the road until the passing cube sends them flying.](media/gallery/07-object-wake.gif) | ![The cube tips forward and leaves dark skid marks while braking.](media/gallery/08-momentum-skidding.gif) |
-| Pick a fleck ahead of the cube and follow it through the air. | Watch the front corner take the weight as the skid begins. |
+| Follow one fleck as the cube passes. | The cube tips onto its front corner. |
 
 ### Chase view
 
@@ -45,32 +45,32 @@ Start with the reference camera and compare it with **09**. Both runs use the sa
 | Reference · Chase camera | [09 Low camera](skills/speed-in-motion/references/camera.md#09-low-camera) |
 | --- | --- |
 | ![The camera follows the cube along a straight road at 48 km/h.](media/gallery/00-chase-camera.gif) | ![The same road at 48 km/h from a viewpoint close to the asphalt.](media/gallery/09-low-camera.gif) |
-| Use the roof and the lane markings as reference points. | Compare the near stripes and the visible roof with the reference. |
+| Watch the roof and the lane markings. | Less roof is visible from road level. |
 
 | [10 Dynamic FOV](skills/speed-in-motion/references/camera.md#10-dynamic-fov) | [11 Camera lag](skills/speed-in-motion/references/camera.md#11-camera-lag) |
 | --- | --- |
 | ![The view widens as the cube accelerates and narrows as it brakes.](media/gallery/10-dynamic-fov.gif) | ![The cube pulls away from the camera before the camera catches up.](media/gallery/11-camera-lag.gif) |
-| Watch the mountains and cube change size together. | Watch the gap open while the mountains stay the same size. |
+| The mountains and cube shrink together. | The gap grows. The mountains stay put. |
 
 | [12 Progressive spacing](skills/speed-in-motion/references/world.md#12-progressive-spacing) | [13 Radial streaks](skills/speed-in-motion/references/effects.md#13-radial-streaks) |
 | --- | --- |
 | ![Green road markings pass in increasingly close groups at 48 km/h.](media/gallery/12-progressive-spacing.gif) | ![Thin lines fan out near the frame edges while the center stays clear.](media/gallery/13-radial-streaks.gif) |
-| The gaps shrink, so more green marks pass each second. | Follow a stroke outward from the road toward the frame. |
+| Green marks pass faster as gaps shrink. | Follow the lines out toward the edges. |
 
 | [14 Dynamic camera shake](skills/speed-in-motion/references/camera.md#14-dynamic-camera-shake) | [15 Camera banking](skills/speed-in-motion/references/camera.md#15-camera-banking) |
 | --- | --- |
 | ![The whole road and cube vibrate at speed, then settle as the cube slows.](media/gallery/14-dynamic-camera-shake.gif) | ![The horizon tilts into each bend and levels on the straight.](media/gallery/15-camera-banking.gif) |
-| Compare the horizon with the steady speed display. | Watch the skyline roll as the road changes direction. |
+| The horizon shakes. The display stays still. | The skyline tilts through each bend. |
 
 | [16 Peripheral blur](skills/speed-in-motion/references/effects.md#16-peripheral-blur) | [17 Environmental compression](skills/speed-in-motion/references/world.md#17-environmental-compression) |
 | --- | --- |
 | ![Fast roadside posts soften near the edges while the cube stays sharp.](media/gallery/16-peripheral-blur.gif) | ![Tall walls narrow the corridor and then open out again at a fixed speed.](media/gallery/17-environmental-compression.gif) |
-| Track a single post from the center to the edge. | Watch the gap beside the road while the cube keeps its size. |
+| Track one post from the center to the edge. | The walls close in around the same lane. |
 
 | [18 Relative velocity](skills/speed-in-motion/references/world.md#18-relative-velocity) | [19 Oncoming traffic](skills/speed-in-motion/references/world.md#19-oncoming-traffic) |
 | --- | --- |
 | ![A black cube catches and overtakes a slower blue car in the next lane.](media/gallery/18-relative-velocity.gif) | ![Orange cars face the cube and sweep past in the opposite lane.](media/gallery/19-oncoming-traffic.gif) |
-| The blue car moves forward but falls behind the cube. | Compare the closing speed with the blue car in technique 18. |
+| The cube gains on the slower blue car. | Compare the closing speed with the blue car. |
 
 ## Install
 
