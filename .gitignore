@@ -1,0 +1,10 @@
+.atl/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+*.blend
+*.blend[0-9]*
+node_modules/
+dist/
+test-results/

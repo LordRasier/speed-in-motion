@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slipstream — Speed in Motion</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#121920;--lime:#cbfa46;--white:#f7f9f4;--muted:#adbac3}
+body{margin:0;color:var(--ink);font:600 15px Arial,sans-serif;overflow:hidden;background:var(--ink);user-select:none}
+button{border:0;cursor:pointer;font:inherit;color:inherit;background:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fb822d;outline-offset:3px}button:hover{filter:brightness(1.12)}button:active,.down{transform:translateY(1px);filter:brightness(.88)}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+main{height:100dvh;display:flex;flex-direction:column}
+#stage{flex:1;position:relative;isolation:isolate;overflow:hidden;background:#bee4f0;min-height:0;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:-3}#scene{z-index:-2}#overlay{z-index:-1}
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:clamp(16px,2.2vw,36px) clamp(20px,3.3vw,64px);pointer-events:none}
+header button{pointer-events:auto}
+.brand,.digit,.big,.action{font-family:Impact,'Arial Black',Arial,sans-serif;font-weight:900;letter-spacing:-.035em;transform:skew(-10deg);text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px;font-size:clamp(24px,2.4vw,42px);line-height:1;letter-spacing:-.025em;color:#111d29}
+.mark{display:flex;gap:3px;transform:skew(-14deg);align-items:stretch;height:.86em}.mark i{display:block;width:.19em;background:#111d29}.mark i:first-child{width:.11em}.mark i:nth-child(2){width:.15em}.mark i:last-child{background:#ff682a}
+.group{display:flex;align-items:center;gap:10px}
+#views,.round{background:#ffffffbf;border:1px solid #fff9;border-radius:99px;box-shadow:0 2px 7px #133b4b0b}
+#views{padding:4px;display:flex;margin-right:9px}
+#views button{height:34px;border-radius:99px;font-size:14px;width:58px;font-weight:800}
+#views button[aria-pressed=true]{background:var(--ink);color:white}
+.round{height:44px;width:44px}.round:hover,#views button:hover:not([aria-pressed=true]){background:#fff}
+.shade{position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,#06132283);pointer-events:none;z-index:-1}
+.hud{display:flex;justify-content:space-between;align-items:end;position:absolute;bottom:clamp(20px,3.5vh,42px);left:3.5%;right:3.5%;color:white;text-shadow:0 1px 5px #12233442;pointer-events:none}
+.speed{display:flex;gap:11px;align-items:baseline}
+.digit{font-size:clamp(55px,5.55vw,96px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.units,.tag{font: bold 12px Consolas,monospace;letter-spacing:1.1px}
+#meter{width:clamp(145px,15vw,255px);height:10px;transform:skew(-23deg);background:repeating-linear-gradient(90deg,#ffffff47 0 calc(5% - 3px),transparent calc(5% - 3px) 5%);margin-top:8px}
+#meter i{display:block;background:var(--lime);height:100%;mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 3px),transparent calc(5% - 3px) 5%);transform-origin:left}
+.rings{display:flex;align-items:center;gap:10px;padding:0 2px 2px;line-height:1}
+.orb{border:5px solid #ff9529;box-shadow:inset 0 0 0 2px #f65b19,0 2px 0 #d94e0c;width:28px;height:30px;border-radius:50%;transform:skew(-8deg) rotate(12deg)}
+#score{font-size:40px}.total{font-size:23px;opacity:.7;margin-left:2px}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(20px,3.5vh,42px);display:flex;align-items:center;gap:8px;height:32px;padding:0 15px;border-radius:99px;background:#121920b8;color:white;font:bold 11.5px Consolas,monospace;letter-spacing:1.7px;white-space:nowrap}
+#hint:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--lime)}
+#dock{position:relative;background:var(--ink);color:var(--white);padding:24px 3.4%;display:flex;gap:clamp(12px,2vw,42px);align-items:center;justify-content:space-between;z-index:4;border-top:1px solid #ffffff16}
+#fxzone,.controls,.ctl{display:flex;align-items:center}
+#fxzone{gap:14px;flex-shrink:0}
+#fx{height:42px;gap:8px;font:700 14px Consolas,monospace}
+.switch{height:24px;width:43px;border-radius:22px;background:#515965;padding:4px}
+.switch:after{content:'';display:block;background:white;border-radius:20px;width:16px;height:16px;transition:transform .15s}
+#fx[aria-pressed=true] .switch{background:var(--lime)}#fx[aria-pressed=true] .switch:after{transform:translateX(19px);background:var(--ink)}
+#picker{height:49px;min-width:214px;justify-content:space-between;padding:0 16px;gap:12px;background:#222c35;border:1px solid #44505a;border-radius:10px;font-size:15px;white-space:nowrap}
+#picker svg:first-child{color:var(--lime);width:18px}#picker svg:last-child{height:16px;width:16px;margin-left:auto}
+#picker[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.controls{gap:clamp(12px,2.35vw,43px)}
+.ctl{gap:8px;font-size:14px;color:#e3e9ec;touch-action:none}
+kbd{font:700 13px Consolas,monospace;height:32px;min-width:33px;padding:0 8px;display:inline-flex;justify-content:center;align-items:center;border:1px solid #59626b;box-shadow:0 2px #44505a;border-radius:6px;background:#27323b;color:white}
+.ctl:hover kbd,.down kbd{background:#d7e2ea;color:#121920}
+.arrows{display:flex;gap:5px}.arrows svg,kbd svg{width:16px;height:16px}
+#play,.primary{border-radius:11px;min-width:151px;min-height:51px;gap:10px;font-size:16px;letter-spacing:-.3px;background:var(--lime);color:var(--ink);font-weight:800;padding:0 20px}
+#play svg{height:19px;width:19px}
+#panel{position:absolute;bottom:calc(100% + 12px);left:3.4vw;background:#131c25f9;border:1px solid #40505d;box-shadow:0 18px 65px #0005;border-radius:19px;padding:21px;color:white;width:min(690px,93vw);max-height:calc(100dvh - 142px);overflow:auto;overscroll-behavior:contain}
+#panel .tag{color:#adbcc6;line-height:26px}
+#lists{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#panel h2{font-size:19px;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center}
+#panel section button{justify-content:flex-start;text-align:left;display:flex;width:100%;height:32px;padding:0 10px;border-radius:6px;font-size:14px;font-weight:500}
+#panel section button:hover{background:#2c3945}
+#panel button b{font:12px Consolas,monospace;color:#a6b8c6;width:23px}
+#panel button[aria-current=true],#panel button[aria-current=true] b{color:var(--lime);background:#cafa4614}
+#tip{font-size:13px;color:#e0e8e9;line-height:1.5;margin:15px 0 0;padding-top:12px;border-top:1px solid #36404a;min-height:51px}
+#modal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;background:#0e18229c;color:white;z-index:3}
+.big{font-size:clamp(45px,7vw,110px);line-height:1.1}
+#message{font-weight:500}
+#warning{position:absolute;top:30%;left:5%;width:90%;background:#fff;padding:15px}
+@media(max-width:1090px){
+ #dock{padding:20px 2.5%;gap:12px}#fxzone{gap:10px}#picker{min-width:175px;max-width:215px;font-size:14px;padding:0 10px;gap:7px}.controls{gap:12px}.ctl{font-size:13px;gap:5px}#play{min-width:119px;padding:0 11px;font-size:14px}
+}
+@media(max-width:920px){
+ #dock{flex-wrap:wrap;padding:14px 4% max(16px,env(safe-area-inset-bottom));row-gap:14px}.controls{order:3;width:100%;justify-content:center;gap:8vw}
+ #panel{max-height:calc(100dvh - 175px)}
+ .hud{left:5%;right:5%}#meter{width:132px}.digit{font-size:48px}
+}
+@media(max-width:640px){
+ header{padding:15px 4%}.brand{font-size:20px;gap:7px}.mark{gap:2px}.group{gap:6px}.round{width:35px;height:35px}.round svg{width:17px}#views{padding:3px;margin:0}#views button{font-size:12px;width:38px;height:27px}
+ #play{min-width:0;min-height:44px;font-size:13px;gap:6px;padding:0 12px}#play svg{width:16px}
+ #picker{height:44px;font-size:13px;min-width:0;max-width:none;width:100%}#picker span{overflow:hidden;text-overflow:ellipsis}
+ #fxzone{gap:10px;flex:1;min-width:0}#fx{font-size:12px;gap:5px}.switch{width:34px;height:20px;padding:3px}.switch:after{width:14px;height:14px}#fx[aria-pressed=true] .switch:after{transform:translateX(14px)}
+ .controls{gap:8px;justify-content:space-between}.ctl{height:44px;background:#26313b;padding:0 11px;border-radius:9px;min-width:50px;justify-content:center;flex:1}.arrows{flex:1.2;gap:8px}.arrows button{height:44px}
+ kbd{height:auto;min-width:0;padding:0;box-shadow:none;border:none;background:transparent}kbd svg{width:21px;height:21px}
+ #boost kbd,#steerText,#picker svg:first-child{display:none}#hint{bottom:auto;top:68px;font-size:10px;height:26px}
+ .speed{gap:5px}.digit{font-size:43px}#score{font-size:33px}.total{font-size:18px}.orb{width:21px;height:24px;border-width:4px}
+ #panel{padding:15px}#lists{gap:10px}#panel section button{font-size:12px;height:auto;min-height:38px;gap:3px;padding:4px}#panel button b{width:17px;flex-shrink:0;font-size:10px}
+}
+@media(max-height:535px) and (min-width:641px){
+ header{padding:8px 3%}#dock{padding:10px 3%;flex-wrap:nowrap}.controls{width:auto;order:0;gap:12px}.ctl span,#steerText{display:none}.hud,#hint{bottom:12px}.digit{font-size:36px}.brand{font-size:21px}#meter{height:6px;width:105px}
+ #play,#picker{min-height:40px;height:40px;font-size:13px}#panel{max-height:calc(100dvh - 85px)}
+}
+header{z-index:5}
+.brand{letter-spacing:.005em;position:relative;font-weight:400}
+.brand:before{content:'';position:absolute;inset:-8px -15px -8px -12px;transform:skew(-5deg);background:#f5f9edeb;border-radius:4px;z-index:-1}
+.digit{font-weight:400}
+@media(max-width:640px){.brand:before{inset:-6px -9px -6px -6px}#steer{background:none;padding:0;flex:1.7}}
+.ink #stage,.ink .brand:before{background:#fff}
+.ink .shade{background:linear-gradient(transparent,#ffffff9c);height:15%}
+.ink .hud>div{background:#ffffffec;box-shadow:0 0 14px 8px #ffffffec;border-radius:8px}
+.ink .hud{color:#151922;text-shadow:0 1px 4px white}
+.ink #meter{background:repeating-linear-gradient(90deg,#181a2324 0 calc(5% - 3px),transparent calc(5% - 3px) 5%)}
+.ink #meter i{background:#151922}
+.ink #views,.ink .round{border:1px solid #c2c7cb}
+.ink #ink{background:#17212c;color:white}
+.ink .mark i:last-child{background:#111d29}
+@media(max-width:410px){.group{gap:4px}.round{width:32px;height:32px}.brand{font-size:18px}#views button{width:34px}#dock{column-gap:8px}}
+@media(max-width:355px){.mark{display:none}.brand{font-size:16px}#views button{width:28px}.round{width:29px;height:29px}#picker svg:last-child{display:none}#play{padding:0 8px}#play svg{display:none}}
+</style></head>
+<body>
+<main>
+<div id="stage">
+ <canvas id="sky"></canvas><canvas id="scene" aria-label="Slipstream driving game"></canvas><canvas id="overlay"></canvas>
+ <header>
+  <div class="brand"><span class="mark"><i></i><i></i><i></i></span>Slipstream</div>
+  <div class="group">
+   <div id="views" aria-label="View"><button id="view2">2D</button><button id="view3">3D</button></div>
+<button class="round" id="ink" aria-label="Ink view" aria-pressed="false" title="Ink view (I)"></button>
+   <button class="round" id="reset" aria-label="Restart" title="Restart (R)"></button>
+   <button class="round" id="pause" aria-label="Pause" title="Pause (P)"></button>
+  </div>
+ </header>
+ <div class="shade"></div>
+ <div class="hud">
+   <div><div class="speed"><span class="digit" id="speed">79</span><span class="units">KM/H</span></div><div id="meter"><i></i></div></div>
+   <div class="rings" title="Collect ten rings"><span class="orb"></span><span id="score" class="digit">0</span><span class="total digit">/ 10</span></div>
+ </div>
+ <div id="hint">AUTO DRIVE</div>
+ <div id="modal" hidden><div class="big" id="headline"></div><div id="message"></div><button id="again" class="primary"></button></div>
+ <div id="warning" hidden></div>
+</div>
+<div id="dock">
+ <div id="fxzone"><button id="fx" title="Toggle effects (E)" aria-label="Effects"><div class="switch"></div>FX</button>
+ <button id="picker" aria-expanded="false" aria-controls="panel"></button></div>
+ <div class="controls">
+  <div class="ctl" id="steer"><div class="arrows"><button id="left" aria-label="Steer left" class="ctl"><kbd></kbd></button><button id="right" aria-label="Steer right" class="ctl"><kbd></kbd></button></div><span id="steerText">Steer</span></div>
+  <button id="jump" class="ctl"><kbd></kbd><span>Jump</span></button>
+  <button id="brake" class="ctl"><kbd></kbd><span>Brake</span></button>
+  <button id="boost" class="ctl"><kbd>SPACE</kbd><span>Boost</span></button>
+ </div>
+ <button id="play"></button>
+ <div id="panel" hidden><h2>Motion effects<button id="close" aria-label="Close effects"></button></h2>
+ <div id="lists"></div><p id="tip"></p></div>
+</div>
+</main>
+<script>/*BUNDLE*/</script></body></html>
