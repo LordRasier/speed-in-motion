@@ -5,6 +5,7 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent))
 from scene_io import output_path, load_fonts
+import pilot
 destination_file=output_path()
 s=bpy.context.scene
 # A standalone factory file. No dependency on a running session or external add-ons.
@@ -89,12 +90,12 @@ def block(name,parent,w,h,d,rad,bevel,x,y,z,colors):
             a=j*n+i;b=j*n+(i+1)%n
             fs.append((a,a+n,b+n,b))
             light=vs[a][2]/h+vs[b][2]/h-.4*(vs[a][0]+vs[b][0])/w
-            ci.append((1 if light>.57 else 2 if light>0 else 3) if j!=1 else 3)
+            ci.append((1 if light>.57 else 2 if light>0 else 3) if j!=1 else (1 if vs[a][2]>.49*h else 3))
     m=bpy.data.meshes.new(name);m.from_pydata(vs,[],fs)
     for c in colors:m.materials.append(mat(c))
     m.polygons.foreach_set('material_index',ci);m.update()
     return obj(name,m,(x,y,z),parent)
-INK='101D26';DARK='203643';STEEL='577079';PAPER='F7FAF1';ACC='CEFA35';MUTE='AAC3C2'
+INK='101D26';DARK='203643';STEEL='577079';PAPER='F7FAF1';ACC='D1FA2E';MUTE='AAC3C2'
 W=2.24
 col=rig
 move=pivot('Run • 64 m')
@@ -127,15 +128,15 @@ def mix(c1,c2,p):
 sky=Shapes();snow=Shapes();hill=Shapes();post=Shapes();ground=Shapes()
 for z in tops:
     for i in range(56):
-        sky.rect(mix('F8F5DF','B8DCDE',i/55),23,-18,z+i*.095,36,.096)
+        sky.rect(mix('FFF6D8','97D7DB',i/55),23,-18,z+i*.095,36,.096)
     for x in [-3.25,12.75]:
         sky.disk('FEFFF4',22,x,z+3.56,.744,n=80)
     def polygon(sh,h,y,dx,pts):sh.poly(h,y,[(dx+u,z+v) for u,v in pts])
     for j in range(-2,3):
         x=j*16
         f=lambda h,y,pts:polygon(snow,h,y,x,pts)
-        f('A1C6C8',19,[(0,.15),(16,.15),(16,1.98),(14.6,2.15),(13.45,1.83),(12.2,2.55),(10,1.86),(8.1,2.67),(6.7,2.25),(3.55,3.74),(2.8,3.21),(1.82,2.85),(.8,2.12),(0,1.98)])
-        f('8EB4B9',18.9,[(3.55,3.74),(4.08,2.82),(3.62,2.97),(4.18,2.15),(6.25,1.6),(6.7,2.25)])
+        f('86B8C0',19,[(0,.15),(16,.15),(16,1.98),(14.6,2.15),(13.45,1.83),(12.2,2.55),(10,1.86),(8.1,2.67),(6.7,2.25),(3.55,3.74),(2.8,3.21),(1.82,2.85),(.8,2.12),(0,1.98)])
+        f('699FAD',18.9,[(3.55,3.74),(4.08,2.82),(3.62,2.97),(4.18,2.15),(6.25,1.6),(6.7,2.25)])
         f('F7FCF0',18.8,[(2.04,2.93),(2.8,3.21),(3.55,3.74),(4.98,3.06),(4.2,3.14),(3.85,3.05),(3.49,3.29),(3.13,3.09),(2.87,3.14)])
         f('ECF6E9',18.8,[(7.52,2.5),(8.1,2.67),(8.79,2.37),(8.22,2.46),(7.98,2.42)])
         for xx,zz,ww in [(1.45,3.97,1.38),(5.93,3.64,1.95),(10.85,4.17,1.73),(14.6,2.87,1.14)]:
@@ -143,17 +144,20 @@ for z in tops:
             snow.stripe('F3F9EE',20,x+xx+.3,z+zz+.09,ww*.55,.036,.13)
     for j in range(-2,4):
         x=j*16
-        polygon(hill,'71969B',17,x,[(0,.1),(16,.1),(16,1.74),(14.34,2.13),(12.46,1.59),(10.8,1.92),(8.74,1.38),(5.65,2.13),(3.64,1.66),(2.36,2.01),(1,1.57),(0,1.74)])
-        polygon(hill,'648B90',16.8,x,[(0,.1),(16,.1),(16,1.19),(13.92,1.52),(12.22,1.35),(11,1.67),(7.85,1.02),(5.4,1.3),(3,1.08),(1.4,1.41),(0,1.19)])
-        hill.rect('B5D4CD',16.6,x,z,16,1.08)
+        polygon(hill,'527F91',17,x,[(0,.1),(16,.1),(16,1.74),(14.34,2.13),(12.46,1.59),(10.8,1.92),(8.74,1.38),(5.65,2.13),(3.64,1.66),(2.36,2.01),(1,1.57),(0,1.74)])
+        polygon(hill,'406979',16.8,x,[(0,.1),(16,.1),(16,1.19),(13.92,1.52),(12.22,1.35),(11,1.67),(7.85,1.02),(5.4,1.3),(3,1.08),(1.4,1.41),(0,1.19)])
+        hill.rect('84BCBC',16.6,x,z,16,1.08)
         hill.rect('D4E7DA',16.5,x,z+1.03,16,.05)
         for i in range(6):
-            hill.stripe('D2E8DE',16.4,x+(.22+i*2.34),z+.59+(.17*i% .4),.55+.18*(i%3),.029,.1)
+            hill.stripe('D7EFDD',16.4,x+(.22+i*2.34),z+.59+(.17*i% .4),.55+.18*(i%3),.029,.1)
     for i in range(-6,15):
         x=4*i+.75
-        post.rect(STEEL,8,x-.046,z+.32,.092,.67)
-        post.rect(PAPER,7.8,x-.087,z+.79,.174,.36)
-        post.rect(DARK,7.7,x-.087,z+.89,.174,.13)
+        cap='EC991A' if i%4==0 else '137D7A'
+        post.rect('173744',8,x-.154,z+.32,.308,.78)
+        post.rect('7DB5B2',7.9,x-.154,z+.48,.308,.52)
+        post.rect('B6D6CE',7.8,x-.154,z+.48,.226,.52)
+        post.rect(PAPER,7.7,x-.154,z+.898,.308,.205)
+        post.rect(cap,7.6,x-.154,z+.987,.308,.149)
     ground.rect('E4E9DF',6,-18,z-.02,101,.43)
     ground.rect('FCFCF0',5.8,-18,z+.35,101,.055)
     ground.rect('F6F5EA',5,-18,z-1.08,101,1.08)
@@ -175,24 +179,11 @@ post.flat('Distance posts',posts);ground.flat('Road surface',track)
 def bot(n,base,px):
     ground=pivot(n+' • Ground',(px,0,base),move)
     body=pivot(n+' • Stretch',(0,0,0),ground)
-    shell=block(n+' • Shell',body,W,W,1.92,.205,.092,0,0,W/2,
-          ['172B37','3F5A65','263D4A','0B1720'])
-    glass=block(n+' • Glass',body,1.79,1.01,.134,.165,.058,.04,-.997,1.23,
-          ['091A24','0A1C27','10242E','39505A'])
-    graphic=Shapes()
-    graphic.poly('122732',-1.073,[(-.77,1.61),(-.67,1.665),(.15,1.665),(-.165,.802),(-.68,.802),(-.77,.875)])
-    for x in (-.345,.45):
-        graphic.poly('A5CD1F',-1.085,[(x+u,1.213+v) for u,v in rounded(.328,.389,.065)])
-        graphic.poly(ACC,-1.091,[(x+u,1.24+v) for u,v in rounded(.328,.366,.065)])
-        graphic.rect('E6FF84',-1.098,x-.112,1.356,.22,.032)
-    for i in range(3):
-        graphic.stripe('58737A',-1,-.233+.142*i,.346,.084,.183,.085)
-    graphic.rect('354D56',-1,-.845,1.94,1.69,.037)
-    graphic.flat(n+' • Optics',body)
+    pilot.create(n,body,block,Shapes,rounded,pivot,key,ACC)
     sh=Shapes()
-    sh.disk('A6B7B4',-1.33,0,-.018,1.475,.129)
-    sh.disk('708584',-1.34,0,-.022,1.185,.085)
-    sh.disk('40575D',-1.36,0,-.025,.942,.065)
+    # A tight occlusion line shares the shell's bottom edge, even under stretch.
+    sh.disk('43565B',-1.33,0,-.03,1.175,.043)
+    sh.disk('0B1720',-1.36,0,-.008,1.036,.04)
     sh.flat(n+' • Contact',body,(0,3.1,0))
     return body,ground
 for n,label,base,px in [('00','Baseline',tops[0],-7.6),('01','Stretch',tops[0],8.4),('03','Secondary motion',tops[1],-7.6),('04','Dust trail',tops[1],8.4)]:
@@ -262,7 +253,7 @@ for n,label,base,px in [('00','Baseline',tops[0],-7.6),('01','Stretch',tops[0],8
                 p.scale=(rad,1,rad*.912);p.location.z=z
                 key(p,'location',1+60*tnow,2);key(p,'scale',1+60*tnow,0);key(p,'scale',1+60*tnow,2)
         for i in range(150):
-            spray(i,'Puff',rand.choice(['81999B','92A8A5','6D888A','A9BBB7','CAD4C9']),.41+rand.random()*.03,rand.uniform(.53,1.71),rand.uniform(.155,.387))
+            spray(i,'Puff',rand.choice(['72979C','92A8A5','568286','A9BBB7','CEE0D2']),.41+rand.random()*.03,rand.uniform(.53,1.71),rand.uniform(.155,.387))
             spray(i,'Grain',rand.choice(['253B45','485E63','537071']),rand.uniform(.127,.207),rand.uniform(.16,.49),rand.uniform(.03,.078))
 
 col=hud
@@ -341,8 +332,8 @@ for ob in s.objects:
             for strip in layer.strips:
                 for bag in strip.channelbags:
                     for fc in bag.fcurves:
-                        for p in fc.keyframe_points:
-                            p.interpolation='CONSTANT' if ob.users_collection[0]==hud and ob not in [pin,fill] else 'BEZIER'
+                        if ob.users_collection[0]==hud and ob not in [pin,fill]:
+                            for p in fc.keyframe_points:p.interpolation='CONSTANT'
                         fc.update()
 for screen in bpy.data.screens:
     for area in screen.areas:

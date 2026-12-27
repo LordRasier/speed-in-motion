@@ -20,7 +20,9 @@ def main():
             verifier = ROOT / "tests/blender" / f"verify_{study}.py"
             build = [*BLENDER, "--python", builder, "--", "--output", dest]
             subprocess.run(build, cwd=folder, check=True)
-            subprocess.run([*BLENDER, dest, "--python", verifier], cwd=folder, check=True)
+            pilot = ROOT / "tests/blender/check_pilot.py"
+            subprocess.run([*BLENDER, dest, "--python", verifier, "--python", pilot],
+                           cwd=folder, check=True)
             if study == next(iter(STUDIES)):
                 original = dest.read_bytes()
                 repeat = subprocess.run(build, cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

@@ -5,6 +5,7 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent))
 from scene_io import output_path, load_fonts
+import pilot
 destination_file=output_path()
 s=bpy.context.scene
 # A standalone factory file. No dependency on a running session or external add-ons.
@@ -12,6 +13,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 s=bpy.context.scene
 sys.path.insert(0,str(here))
 from motion import *
+import exercises
 from mathutils import Euler,Quaternion
 A=record(60,{1,2,3,4,6,8,10,11,13,14,15,16})
 B=record(60,set())
@@ -110,35 +112,22 @@ def block(name,parent,w,h,d,rad,bevel,x,y,z,colors):
     for c in colors:m.materials.append(mat(c))
     m.polygons.foreach_set('material_index',ci);m.update()
     return obj(name,m,(x,y,z),parent)
-INK='101D26';DARK='203643';STEEL='577079';PAPER='F7FAF1';ACC='CEFA35';MUTE='AAC3C2'
+INK='101D26';DARK='203643';STEEL='577079';PAPER='F7FAF1';ACC='D1FA2E';MUTE='AAC3C2'
 W=2.24
 def mix(c1,c2,p):
     return ''.join('%02x'%round(int(c1[i:i+2],16)*(1-p)+int(c2[i:i+2],16)*p) for i in (0,2,4))
-def bot(n,base,px):
+def bot(n,base,px,chase=False,constant=False):
     ground=pivot(n+' • Ground',(px,0,base),move)
     body=pivot(n+' • Stretch',(0,0,0),ground)
-    shell=block(n+' • Shell',body,W,W,1.92,.205,.092,0,0,W/2,
-          ['172B37','3F5A65','263D4A','0B1720'])
-    glass=block(n+' • Glass',body,1.79,1.01,.134,.165,.058,.04,-.997,1.23,
-          ['091A24','0A1C27','10242E','39505A'])
-    graphic=Shapes()
-    graphic.poly('122732',-1.073,[(-.77,1.61),(-.67,1.665),(.15,1.665),(-.165,.802),(-.68,.802),(-.77,.875)])
-    for x in (-.345,.45):
-        graphic.poly('A5CD1F',-1.085,[(x+u,1.213+v) for u,v in rounded(.328,.389,.065)])
-        graphic.poly(ACC,-1.091,[(x+u,1.24+v) for u,v in rounded(.328,.366,.065)])
-        graphic.rect('E6FF84',-1.098,x-.112,1.356,.22,.032)
-    for i in range(3):
-        graphic.stripe('58737A',-1,-.233+.142*i,.346,.084,.183,.085)
-    graphic.rect('354D56',-1,-.845,1.94,1.69,.037)
-    graphic.flat(n+' • Optics',body)
+    pilot.create(n,body,block,Shapes,rounded,pivot,key,ACC,chase,constant)
     sh=Shapes()
-    sh.disk('A6B7B4',-1.33,0,-.018,1.475,.129)
-    sh.disk('708584',-1.34,0,-.022,1.185,.085)
-    sh.disk('40575D',-1.36,0,-.025,.942,.065)
+    # A tight occlusion line shares the shell's bottom edge, even under stretch.
+    sh.disk('43565B',-1.33,0,-.03,1.175,.043)
+    sh.disk('0B1720',-1.36,0,-.008,1.036,.04)
     sh.flat(n+' • Contact',body,(0,3.1,0))
     return body,ground
 
-def filters(title):
+def filters(title,stream):
     t=bpy.data.node_groups.new(title,'CompositorNodeTree')
     s.compositing_node_group=t
     t.interface.new_socket(name='Image',in_out='OUTPUT',socket_type='NodeSocketColor')
@@ -148,7 +137,7 @@ def filters(title):
     def wire(a,b):
         if isinstance(a,bpy.types.NodeSocket):t.links.new(a,b)
         elif callable(a):
-            for f,q in enumerate(A,1):
+            for f,q in enumerate(stream,1):
                 b.default_value=a(q)
                 key(b,'default_value',f)
         else:b.default_value=a
@@ -167,7 +156,7 @@ def filters(title):
     sep=node('ShaderNodeSeparateXYZ','Screen UV',-850,0);wire(coord.outputs['Normalized'],sep.inputs[0])
     x,y=sep.outputs[0],sep.outputs[1]
     if title.startswith('02'):
-        dx=calc('SUBTRACT',lambda q:.525+(q[8]-.5*W*q[1]+.006)/16,x,-610,20,'Rear contact')
+        dx=calc('SUBTRACT',lambda q:.525+(q[8]-.484*W*q[1])/16,x,-610,20,'Rear contact')
         ramp=calc('MULTIPLY',dx,lambda q:16/max(.005,q[2]),-400,20,'Trail width')
         inv=calc('SUBTRACT',1,ramp,-185,20,'Fade by distance',True)
         mx=calc('GREATER_THAN',dx,0,-400,-180,'Protect shell')
@@ -192,13 +181,16 @@ def filters(title):
     end=node('NodeGroupOutput','Final',955,400);wire(output,end.inputs[0])
     return t
 
-def side(treated):
+def side(treated,cue=None):
     global col,move
     name='B2   /   Combined 2D' if treated else 'A2   /   Baseline 2D'
-    q=A if treated else B
+    if cue is not None:
+        name=f'T{cue:02}   /   '+exercises.TITLES[cue]
+    n=name.split()[0]
+    q=(A if treated else B) if cue is None else record(60,{cue} & {1,2,3,4,6,8})
     sc=use(bpy.data.scenes.new(name),name)
-    n=name[:2]
-    move=pivot(n+' • 64 m')
+    if cue is not None:sc['Technique']=cue
+    move=pivot(n+(' • 64 m' if cue is None else ' • Run'))
     follow=pivot(n+' • Follow')
     rail=pivot(n+' • 06 Near rail')
     cd=bpy.data.cameras.new(n+' • side');cd.type='ORTHO';cd.ortho_scale=16;cd.passepartout_alpha=1
@@ -208,7 +200,7 @@ def side(treated):
         for f,m in enumerate(q,1):
             obj.location.x=(m['s']-m[8])*factor;key(obj,'location',f,0)
     keys_x(follow,1)
-    if treated:keys_x(rail,-1)
+    if (treated and cue is None) or cue==6:keys_x(rail,-1)
     for f,m in enumerate(q,1):
         move.location.x=m['s'];key(move,'location',f,0)
     col=bg
@@ -222,15 +214,15 @@ def side(treated):
     sky=Shapes();snow=Shapes();hill=Shapes();post=Shapes();ground=Shapes();near=Shapes()
     for z in tops:
         for i in range(56):
-            sky.rect(mix('F8F5DF','B8DCDE',i/55),23,-18,z+i*.095,36,.096)
+            sky.rect(mix('FFF6D8','97D7DB',i/55),23,-18,z+i*.095,36,.096)
         for x in [4.75]:
             sky.disk('FEFFF4',22,x,z+3.56,.744,n=80)
         def polygon(sh,h,y,dx,pts):sh.poly(h,y,[(dx+u,z+v) for u,v in pts])
         for j in range(-2,4):
             x=j*16-8
             f=lambda h,y,pts:polygon(snow,h,y,x,pts)
-            f('A1C6C8',19,[(0,.15),(16,.15),(16,1.98),(14.6,2.15),(13.45,1.83),(12.2,2.55),(10,1.86),(8.1,2.67),(6.7,2.25),(3.55,3.74),(2.8,3.21),(1.82,2.85),(.8,2.12),(0,1.98)])
-            f('8EB4B9',18.9,[(3.55,3.74),(4.08,2.82),(3.62,2.97),(4.18,2.15),(6.25,1.6),(6.7,2.25)])
+            f('86B8C0',19,[(0,.15),(16,.15),(16,1.98),(14.6,2.15),(13.45,1.83),(12.2,2.55),(10,1.86),(8.1,2.67),(6.7,2.25),(3.55,3.74),(2.8,3.21),(1.82,2.85),(.8,2.12),(0,1.98)])
+            f('699FAD',18.9,[(3.55,3.74),(4.08,2.82),(3.62,2.97),(4.18,2.15),(6.25,1.6),(6.7,2.25)])
             f('F7FCF0',18.8,[(2.04,2.93),(2.8,3.21),(3.55,3.74),(4.98,3.06),(4.2,3.14),(3.85,3.05),(3.49,3.29),(3.13,3.09),(2.87,3.14)])
             f('ECF6E9',18.8,[(7.52,2.5),(8.1,2.67),(8.79,2.37),(8.22,2.46),(7.98,2.42)])
             for xx,zz,ww in [(1.45,3.97,1.38),(5.93,3.64,1.95),(10.85,4.17,1.73),(14.6,2.87,1.14)]:
@@ -238,17 +230,20 @@ def side(treated):
                 snow.stripe('F3F9EE',20,x+xx+.3,z+zz+.09,ww*.55,.036,.13)
         for j in range(-2,4):
             x=j*16-8
-            polygon(hill,'71969B',17,x,[(0,.1),(16,.1),(16,1.74),(14.34,2.13),(12.46,1.59),(10.8,1.92),(8.74,1.38),(5.65,2.13),(3.64,1.66),(2.36,2.01),(1,1.57),(0,1.74)])
-            polygon(hill,'648B90',16.8,x,[(0,.1),(16,.1),(16,1.19),(13.92,1.52),(12.22,1.35),(11,1.67),(7.85,1.02),(5.4,1.3),(3,1.08),(1.4,1.41),(0,1.19)])
-            hill.rect('B5D4CD',16.6,x,z,16,1.08)
+            polygon(hill,'527F91',17,x,[(0,.1),(16,.1),(16,1.74),(14.34,2.13),(12.46,1.59),(10.8,1.92),(8.74,1.38),(5.65,2.13),(3.64,1.66),(2.36,2.01),(1,1.57),(0,1.74)])
+            polygon(hill,'406979',16.8,x,[(0,.1),(16,.1),(16,1.19),(13.92,1.52),(12.22,1.35),(11,1.67),(7.85,1.02),(5.4,1.3),(3,1.08),(1.4,1.41),(0,1.19)])
+            hill.rect('84BCBC',16.6,x,z,16,1.08)
             hill.rect('D4E7DA',16.5,x,z+1.03,16,.05)
             for i in range(6):
-                hill.stripe('D2E8DE',16.4,x+(.22+i*2.34),z+.59+(.17*i% .4),.55+.18*(i%3),.029,.1)
+                hill.stripe('D7EFDD',16.4,x+(.22+i*2.34),z+.59+(.17*i% .4),.55+.18*(i%3),.029,.1)
         for i in range(-6,15):
             x=4*i+.75
-            post.rect(STEEL,8,x-.046,z+.32,.092,.67)
-            post.rect(PAPER,7.8,x-.087,z+.79,.174,.36)
-            post.rect(DARK,7.7,x-.087,z+.89,.174,.13)
+            cap='EC991A' if i%4==0 else '137D7A'
+            post.rect('173744',8,x-.154,z+.32,.308,.78)
+            post.rect('7DB5B2',7.9,x-.154,z+.48,.308,.52)
+            post.rect('B6D6CE',7.8,x-.154,z+.48,.226,.52)
+            post.rect(PAPER,7.7,x-.154,z+.898,.308,.205)
+            post.rect(cap,7.6,x-.154,z+.987,.308,.149)
         ground.rect('E4E9DF',6,-18,z-.02,101,.43)
         ground.rect('FCFCF0',5.8,-18,z+.35,101,.055)
         ground.rect('F6F5EA',5,-18,z-1.08,101,1.08)
@@ -270,12 +265,16 @@ def side(treated):
     near.flat(n+' • Reflectors',rail)
     col=panels
     base=-1.4;px=0
+    if cue==5:
+        exercises.wheel(move,base,q,pivot,Shapes,key)
+        return sc
     b,g=bot(n,base,px)
-    if treated:
+    if cue==7:exercises.wake(base,q,Shapes,key)
+    if (treated and cue is None) or cue==1:
         for f,m in enumerate(q,1):
             b.scale=(m[1],1,m['h'])
             key(b,'scale',f,0);key(b,'scale',f,2)
-    if True:
+    if cue in (None,3):
         root=pivot(n+' • Socket',(0,0,W),g)
         block(n+' • Connector',root,.35,.13,.38,.045,.027,0,0,.036,['243A49','405E6B',DARK,INK])
         rods=[];steps=10;length=1.94/steps
@@ -294,7 +293,7 @@ def side(treated):
             for j,stem in enumerate(rods):
                 stem.rotation_euler.y=m[3]*(.447 if j==0 else .182)
                 key(stem,'rotation_euler',f,1)
-    if treated:
+    if (treated and cue is None) or cue in (4,8):
         col=hud
         rand=random.Random(4753)
         pool=pivot('04 • Deposits',(0,0,base))
@@ -316,7 +315,8 @@ def side(treated):
         def spray(i,kind,ink,lifetime,zmax,size):
             dist=(i+.5)*.19*W
             t=when(dist)
-            rear=px+dist-W*width(t)/2
+            if cue==8 and dist<160/3:return
+            rear=px+dist-W*(width(t) if cue is None else 1)/2
             end=min(t+lifetime,3.995)
             p=particle(ink,'Dust • '+kind+' %03d'%i)
             p.location=(rear,1.33+rand.random()*1.1,0)
@@ -329,15 +329,17 @@ def side(treated):
                 p.scale=(rad,1,rad*.912);p.location.z=z
                 key(p,'location',1+60*tnow,2);key(p,'scale',1+60*tnow,0);key(p,'scale',1+60*tnow,2)
         for i in range(150):
-            spray(i,'Puff',rand.choice(['81999B','92A8A5','6D888A','A9BBB7','CAD4C9']),.41+rand.random()*.03,rand.uniform(.53,1.71),rand.uniform(.155,.387))
+            spray(i,'Puff',rand.choice(['72979C','92A8A5','568286','A9BBB7','CEE0D2']),.41+rand.random()*.03,rand.uniform(.53,1.71),rand.uniform(.155,.387))
             spray(i,'Grain',rand.choice(['253B45','485E63','537071']),rand.uniform(.127,.207),rand.uniform(.16,.49),rand.uniform(.03,.078))
 
 
+    if (treated and cue is None) or cue==8:
         mark=Shapes();mark.rect('53666C',2.39,0,-.096,1,.084);mark.rect('1D3035',2.38,0,-.033,1,.048)
         mark=mark.flat('08 • Brake contact',None,(160/3,0,base))
         for f,m in enumerate(q,1):
             mark.scale.x=max(0,m['s']-160/3);key(mark,'scale',f,0)
-        filters('02  /  Directional smear')
+    if (treated and cue is None) or cue==2:
+        filters('02  /  Directional smear',q)
     return sc
 s2a=side(False)
 s2b=side(True)
@@ -352,31 +354,43 @@ def route(d):
     l=(d-64*k)*32
     i=min(2047,int(l))
     return pos[-1]*k+pos[i].lerp(pos[i+1],l-i)
-def cross(d,x,z):
+def curved_cross(d,x,z):
     a=bearing(d)
     return route(d)+Vector((x*cos(a),-x*sin(a),z))
-def chase(treated):
+def chase(treated,cue=None):
     global col,move
     name='B3   /   Combined 3D' if treated else 'A3   /   Baseline 3D'
+    if cue is not None:
+        name=f'T{cue:02}   /   '+exercises.TITLES[cue]
+    n=name.split()[0]
     sc=use(bpy.data.scenes.new(name),name)
-    n=name[:2]
-    stream=A if treated else B
+    if cue:sc['Technique']=cue
+    steady=cue in exercises.FIXED
+    span=160/3 if steady else 64
+    stream=(A if treated else B) if cue is None else record(60,{cue} & {10,11,13,14,15,16})
+    if steady:
+        stream=exercises.fixed_stream(stream)
+        sc['Study']='Constant speed reference / 48 km/h / 4 s'
+        sc.timeline_markers.clear()
+    def cross(d,x,z):
+        return Vector((x,d,z)) if steady else curved_cross(d,x,z)
     col=bg
     # Far planes use a wide overdraw margin for the roll and zoom.
     horizon=pivot(n+' • Horizon')
     sky=Shapes()
     for i in range(64):
-        sky.rect(mix('F7F6DE','B2D9DB',i/63),151,-245,-2+i*.9,490,.94)
-    sky.rect('ADCFC8',150,-245,-120,490,120.02)
+        sky.rect(mix('FEF8D9','93D6DF',i/63),151,-245,-2+i*.9,490,.94)
+    sky.rect('93D6DF',151.2,-320,54,640,160)
+    sky.rect('83C5C5',150,-245,-120,490,120.02)
     sky.disk('FEFFF3',149,77,21,7.8,n=76)
     for rep in range(-2,3):
         dx=128*rep
         def farpoly(h,y,vs):sky.poly(h,y,[(x+dx,z) for x,z in vs])
-        farpoly('A0C5C6',148,[(-64,0),(64,0),(64,9),(50,18),(37,11),(26,12),(16,8),(4,9),(-15,16),(-35,24),(-45,18),(-54,14),(-64,9)])
-        farpoly('8DB4BB',147.8,[(-35,24),(-30,17),(-33,18),(-28,12),(-9,10),(-15,16)])
+        farpoly('81B7C2',148,[(-64,0),(64,0),(64,9),(50,18),(37,11),(26,12),(16,8),(4,9),(-15,16),(-35,24),(-45,18),(-54,14),(-64,9)])
+        farpoly('5993A4',147.8,[(-35,24),(-30,17),(-33,18),(-28,12),(-9,10),(-15,16)])
         farpoly('FCFCEF',147.3,[(-48,16.66),(-45,18),(-35,24),(-19,17.6),(-29,18.9),(-30,18.55),(-35.5,20.6),(-41,18.35),(-42,18.9)])
         farpoly('FFFEEE',147.2,[(44,14.77),(50,18),(56.6,13.75),(50,15.63),(48.3,14.93)])
-        farpoly('739A9D',146,[(-64,0),(64,0),(64,3),(56,5.1),(43,4.2),(30,8.8),(15,6.3),(7,7),(-11,4),(-24,8.9),(-32,7),(-48,9.8),(-64,3)])
+        farpoly('457384',146,[(-64,0),(64,0),(64,3),(56,5.1),(43,4.2),(30,8.8),(15,6.3),(7,7),(-11,4),(-24,8.9),(-32,7),(-48,9.8),(-64,3)])
         for xx,zz,ww in [(1.45,20,10.38),(-50,29,24),(-17,24.7,13.2),(37,26.7,9.1)]:
             sky.stripe('F0F8EC',148.3,dx+xx,zz,ww,.445,1.9)
             sky.stripe('F3F9EE',148.3,dx+xx+2.4,zz+.69,ww*.6,.29,1.06)
@@ -389,7 +403,7 @@ def chase(treated):
         cnt=ceil((d2-d1)/.5)
         pts=[(cross(d,x1,z1),cross(d,x2,z2)) for d in [d1+(d2-d1)*j/cnt for j in range(cnt+1)]]
         for (p,q),(a,b) in zip(pts,pts[1:]):surf(sh,h,[p,q,b,a])
-    ribbon(road,'4F656F',-16,224,-4.28,0,4.28,0)
+    ribbon(road,'405A69',-16,224,-4.28,0,4.28,0)
     for sg in (-1,1):
         def deck(h,d1,d2,x1,x2,z):
             ribbon(road,h,d1,d2,x1*sg,z,x2*sg,z)
@@ -398,11 +412,11 @@ def chase(treated):
         for z0,z1,h in [(0,.095,INK),(.095,.48,'8EABAE'),(.48,.71,PAPER)]:
             ribbon(rails,h,-16,224,4.22*sg,z0,4.22*sg,z1)
         ribbon(rails,'DBE8DE',-16,224,4.22*sg,.71,4.46*sg,.71)
-        for j in range(-4,70):
-            a=j*3.2
+        for j in range(-6,93):
+            a=j*span/20
             deck(INK,a,a+1.54,3.65,3.99,.019)
-        for j in range(-2,43):
-            a=j*64/12+1.18
+        for j in range(-3,52):
+            a=j*span/12+1.18
             deck('ACC2BF',a,a+2.47,1.165,1.253,.014)
             deck(PAPER,a,a+.38,2.74,3.34,.018)
             def column(col,z0,z1):
@@ -410,16 +424,25 @@ def chase(treated):
                 top=[p+Vector((0,0,z1-z0)) for p in bot]
                 for i in range(4):surf(posts,col,[bot[i-1],bot[i],top[i],top[i-1]])
                 surf(posts,col,top)
-            for h,low,high in [(INK,.004,1.49),(PAPER,1.49,1.72),(INK,1.72,1.78),(ACC,1.78,2.13),(INK,2.13,2.32)]:column(h,low,high)
+            for h,low,high in [(INK,.004,.32),('7EB5B1',.32,1.32),('B9D8D1',1.32,1.5),
+                               (PAPER,1.5,1.72),(INK,1.72,1.78),
+                               ('ED9B1A' if j%4==0 else '148988',1.78,2.13),(INK,2.13,2.22)]:
+                column(h,low,high)
+            if j%4==0 and cue!=17:
+                # A narrow flag marks each quarter-sector and repeats with the run.
+                column('163641',2.22,3.04)
+                surf(posts,'F09A19',[cross(a,4.24*sg,3.02),cross(a,4.94*sg,2.79),cross(a,4.24*sg,2.55)])
+        exercises.lane_exercise(cue,span,deck,rails,sg)
     road.flat(n+' • Asphalt & markings');rails.flat(n+' • Rails');posts.flat(n+' • Reflective posts')
     col=panels
-    move=pivot(n+' • 64 m')
-    body,base=bot(n,0,0)
-    body.scale=(.605,)*3
+    if cue in (18,19):exercises.traffic(cue,stream,pivot,block,Shapes,key)
+    move=pivot(n+(' • 64 m' if cue is None else ' • Run'))
+    body,base=bot(n,0,0,chase=True,constant=steady)
+    body.scale=(.686,)*3
     shadow=bpy.data.objects[n+' • Contact']
     shadow.hide_render=True;shadow.hide_viewport=True
     tile=Shapes()
-    for z,w,d,h in [(.023,.87,.83,'41565F'),(.027,.762,.752,'30434D'),(.03,.685,.662,'1C2D35')]:
+    for z,w,d,h in [(.012,.806,.72,'384D58'),(.016,.773,.687,'243C48'),(.02,.74,.659,'172B37')]:
         surf(tile,h,[(-w,-d,z),(w,-d,z),(w,d,z),(-w,d,z)])
     tile.flat(n+' • Footprint',move)
     col=rig
@@ -432,7 +455,8 @@ def chase(treated):
     cam=obj('CAM_Chase_'+n,cd,(0,0,0),bank);s.camera=cam
     cam['Cue']='Small local shifts at 5.25 and 6.5 Hz. The camera roll and lens have separate curves.'
     col=hud
-    if treated:
+    has_rays=(treated and cue is None) or cue==13
+    if has_rays:
         streak=pivot('13 • Lens plane',(0,0,-.75),cam)
         rng=random.Random(881)
         rays=[]
@@ -446,10 +470,16 @@ def chase(treated):
             geom.materials.append(mat(c));geom.update()
             ray=obj('13 • Stroke %02d'%j,geom,(0,0,0),streak)
             rays.append((ray,kx/den,ky/den,rng.random(),rng.uniform(.032,.074)))
-        filters('16  /  Peripheral streak blur')
+    if (treated and cue is None) or cue==16:
+        filters('16  /  Peripheral streak blur',stream)
     for f,q in enumerate(stream,1):
-        d=q['s'];t=q['t'];alpha=bearing(d)
-        loc=route(d)
+        d=q['s'];t=q['t'];alpha=0 if steady else bearing(d)
+        loc=Vector((0,d,0)) if steady else route(d)
+        if cue==9:
+            boom.location.z=2.2-1.39*q['u']
+            pitch.rotation_euler.x=pi/2-.144+.178*q['u']
+            key(boom,'location',f,2)
+            key(pitch,'rotation_euler',f,0)
         for ob in [move,yaw,horizon]:
             ob.location=loc;key(ob,'location',f)
         move.rotation_euler.z=-alpha;key(move,'rotation_euler',f,2)
@@ -459,7 +489,7 @@ def chase(treated):
         bank.rotation_euler.z=radians(q[15]);key(bank,'rotation_euler',f,2)
         cam.location.x=.043*q[14]*sin(tau*5.25*t);cam.location.y=.045*q[14]*sin(tau*6.5*t+.3)
         key(cam,'location',f,0);key(cam,'location',f,1)
-        if not treated:continue
+        if not has_rays:continue
         rw=1.5*tan(field/2)
         streak.scale=(rw,rw,rw);key(streak,'scale',f)
         fx=tan(.34*alpha)/(2*tan(field*.5)*cos(.144));fy=tan(.144)/(2*tan(field*.5))
@@ -629,7 +659,22 @@ A3 and B3   /   Perspective chase
 
 Workbench uses flat materials and the Standard color transform. Compositor groups
 belong to B2 and B3. The shots share timing, with separate camera rigs.
+
+Use Edit shots and choose T01 through T19 for each cue in isolation.
+T00, T12 and T17 through T19 hold 48 km/h on a straight.
+The other runs retain the 64 m route. The visor uses native keyframes.
+Only T05 replaces the pilot with a wheel to isolate its rotating spokes.
 """)
+# One camera shot per cue. Preserve the board as the opening view.
+for i in range(20):
+    if 1<=i<=8:
+        shot=side(True,i)
+    else:
+        shot=chase(True,i)
+    shot.render.filepath=f'//frames/T{i:02}_'
+    shot.frame_set(105)
+    print('Built',shot.name,flush=True)
+bpy.context.window.scene=master
 for sc in (s2a,s2b,s3a,s3b,nav,m):sc.frame_set(105)
 bpy.context.view_layer.update()
 bpy.context.preferences.filepaths.save_version=0

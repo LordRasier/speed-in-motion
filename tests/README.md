@@ -23,6 +23,8 @@ Edit the modules under `demo/` or the [HTML template](../demo/template.html). Ru
 
 [The side study](blender/verify_side.py) checks 64 m of travel, a 96 km/h peak, body deformation, dust, antenna recovery and the scenery loop. [The combined study](blender/verify_combined.py) checks four 240-frame shots and compares baseline and effect trajectories. [Motion tests](blender/check_motion.py) isolate and remove each of the twelve layered cues at 30 and 60 fps.
 
+[Pilot checks](blender/check_pilot.py) compare facial animation across paired shots and check the blink, wink, brows and roof markings. They measure the shell against the local track direction and check that its base stays flat on the road during launch, stretch and braking. They also verify the 19 isolated scenes, subject framing and distance traveled. The straight-road examples cover 53⅓ m in four seconds. The variable-speed examples cover 64 m in the same time.
+
 Follow the [Blender commands](../README.md#blender-studies) to keep an editable copy. Inspect the camera framing, labels and motion at full speed after any visual change.
 
 ## Standalone ZIP
