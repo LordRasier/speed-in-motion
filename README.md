@@ -1,4 +1,4 @@
-# Speed in Motion
+# ![Speed in Motion by LordRasier](media/banner.png)
 
 **A Codex skill for making movement feel faster, heavier or more responsive in 2D and 3D games.**
 
