@@ -1,4 +1,4 @@
 interface:
   display_name: "Speed in Motion"
-  short_description: "Build 19 speed cues and two combined 2D and 3D examples"
+  short_description: "Show speed, braking and landing impact on a fixed path"
   default_prompt: "Use $speed-in-motion to choose a speed effect for this shot, then compare it with the same motion untreated."

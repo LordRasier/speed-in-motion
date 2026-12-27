@@ -27,6 +27,16 @@ Edit the modules under `demo/` or the [HTML template](../demo/template.html). Ru
 
 Follow the [Blender commands](../README.md#blender-studies) to keep an editable copy. Inspect the camera framing, labels and motion at full speed after any visual change.
 
+### Landing companion
+
+Run the [impact builder](../tools/blender/impact/build.py) as shown in the main guide. Check the result with the following command.
+
+```sh
+blender -b --factory-startup -noaudio --python-exit-code 1 01B-Impact-Absorption.blend -P tests/blender/verify_impact.py
+```
+
+The [impact test](blender/verify_impact.py) checks the chart clock, identical foot motion, visual compression and recovery for all 120 frames.
+
 ## Standalone ZIP
 
 [Release tests](test_release.py) check the guide links, animation previews, source files and archive contents. [The packager](../tools/package_skill.py) writes `dist/speed-in-motion.zip` from the skill instructions, license, agent metadata and seven references. It excludes the development tools, media, demo and tests.

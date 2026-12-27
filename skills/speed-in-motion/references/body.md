@@ -16,6 +16,20 @@ Read the matching entry. All tuning values are starting points. Use seconds for 
 
 **Verify** Pause at the most distorted pose. The contact point and collision shape should still match the intended path.
 
+## 01B Impact Absorption
+
+**Read** The shell compresses on landing while the foot trajectory and support remain unchanged. This companion to 01 Stretch was originally Movement Physics 34. Use `movement-physics` 35 for an actual rebound or 36 for a delay before control returns.
+
+**Drive** Trigger once on the transition to supported. Measure the incoming normal speed relative to the support before collision resolution. Map that speed to a bounded amplitude. Measure elapsed time t since touchdown in seconds. Set the visual height ratio to `1 − amplitude × sin(π × clamp(t / 0.42, 0, 1)) × exp(−1.8 × t)`. Reset to one after recovery.
+
+**2D** Use a visual child with a bottom-center pivot. Shorten along the contact normal and widen slightly around the planted foot. Do not scale the collider.
+
+**3D** Align a visual pivot with the support frame. For approximate constant volume, use a lateral scale of `1 / sqrt(heightRatio)` on both planar axes. Keep root motion independent of the squash. The side-view example widens only the visible axis.
+
+**Tune** The paired example uses an amplitude of 0.38 for a 3.2 H drop. Start lower for subtle impacts. Disable deformation for a rigid shell or reduced-motion setting.
+
+**Verify** Compare foot positions, collider extents and control recovery with the effect toggled. Both lanes land on frame 37 at 30 fps. The lower shell compresses near frame 42 and recovers by frame 50.
+
 ## 03 Secondary motion
 
 **Read** Watch for successive peaks at the base and tip. A bend that persists at constant speed may include drag. A brief forward overshoot on braking suggests inertia.
@@ -46,14 +60,14 @@ Read the matching entry. All tuning values are starting points. Use seconds for 
 
 ## 08 Momentum & skidding
 
-**Read** Continued travel under braking, contact dust, marks, slipping feet or a leaning body can reveal inertia. Compare the actor with a ground mark before attributing screen drift to physics. Establish whether the actual ground-relative stop distance is meant to change.
+**Read** Compare the contact point with a ground mark before inferring slip. Separate visible inertia from changes to ground-relative motion. The controller owns acceleration, friction, lateral drift and stopping distance.
 
-**Drive** By default read existing braking and slip. Use a contact-gated pulse from entry speed that fades with remaining slip. Keep all decoration at the actual contact. Only when a physical slide is requested, drive signed ground speed toward zero by at most `b*dt` per step, where b is positive braking acceleration.
+**Drive** Read contact state, tangential slip and deceleration relative to the support. Scale a visual pulse by entry speed and fade it with remaining slip. For a requested mechanical change, use `movement-physics` 01 Ground Acceleration, 02 Ground Friction, 03 Active Braking, 04 Lateral Drift or 37 Landing Brake first. Sample the resulting trajectory once.
 
-**2D** Show the remaining travel on the braking path. Pin marks or dust to world contacts. A tracked camera can briefly let the body move forward in the frame and then recenter. Keep fixed cameras fixed. For an authorized physical slide, use the controller's swept movement and stop at the first obstacle.
+**2D** Lean a visual child and leave dust or marks at measured contacts. A tracking camera can let the pilot lead briefly before recentering. Keep a fixed camera fixed. Never offset the collider or extend the stopping path for the trail.
 
-**3D** For wheels, compare signed ground speed with rolling speed (radius times angular velocity using a consistent sign). For a character, measure planted foot slip against the ground. Drive marks from slip and contact. Keep forces in the controller and tracks in the presentation layer.
+**3D** For wheels, compare signed ground speed with rolling speed using radius times angular velocity. For a character, use tangential foot slip relative to support. Drive visual lean and contact marks from that signal. For a moving platform, keep marks in its local frame.
 
-**Tune** For an authorized constant-deceleration slide, `d = v²/(2*b)`. At b = 10 units/s², speeds of 5 and 10 units/s give 1.25 and 5 units. For visual skids, fit the pulse to the actual braking interval.
+**Tune** Fit the pulse to the measured braking interval. Increase trail contrast or lean before increasing camera lag. Cut emission when contact ends.
 
-**Verify** Replay the same input with visuals off. The stop point must match in visual mode. Test walls and steering separately if the slide is physical.
+**Verify** Replay with and without effects. Compare velocity, lateral offset, stopping distance and contact ticks. Require the same results on a straight, in a turn and against an obstacle. Check airborne frames for stray ground marks.

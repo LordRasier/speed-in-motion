@@ -4,7 +4,11 @@
 
 > Inspired by [**Daniel Davis’s animated study of speed in games**](https://lnkd.in/p/dqAuU93s). His side-by-side examples show how a single visual cue can change the feel of a movement.
 
-**v0.3** · [21 animated examples](#21-animated-examples) · [Play Slipstream](#interactive-demo) · [Blender](#blender-studies) · [Install](#install) · [Try a prompt](#try-a-prompt) · [Acknowledgments](#acknowledgments) · [MIT License](LICENSE)
+**v0.4** · [21 original examples](#21-animated-examples) · [Landing study](#01b-impact-absorption) · [Play Slipstream](#interactive-demo) · [Blender](#blender-studies) · [Install](#install) · [Try a prompt](#try-a-prompt) · [Acknowledgments](#acknowledgments) · [MIT License](LICENSE)
+
+### What changes in this skill
+
+Speed in Motion uses recorded movement to convey speed, inertia and impact. The controller keeps the same path, contact times and stopping distance. For mechanical tuning, use **Movement Physics** for 01 Ground Acceleration, 02 Ground Friction, 03 Active Braking and 04 Lateral Drift. Its measured slip can drive **08 Momentum & skidding** here.
 
 ## Interactive demo
 
@@ -38,6 +42,14 @@ Follow the horizon through a bend. The slow tilt follows the turn. The quicker v
 
 [Panel 21 · Build the 3D example](skills/speed-in-motion/references/combined.md#combined-3d) · Dynamic FOV, camera lag, radial streaks, dynamic camera shake, camera banking and peripheral blur.
 
+## 01B Impact Absorption
+
+A companion to [01 Stretch](skills/speed-in-motion/references/body.md#01-stretch), previously Movement Physics 34. This additional Blender example sits outside the original 21-panel study and the Slipstream driving demo.
+
+![Two matching drops. The lower shell briefly compresses while both pilots follow the same foot path.](media/impact-absorption.gif)
+
+Both pilots touch down at 1.20 s. Watch the lower silhouette at 1.37 s. Its height changes while the floor contact stays fixed. [Build the visual response](skills/speed-in-motion/references/body.md#01b-impact-absorption). For a physical rebound, use Movement Physics 35.
+
 ## Explore the 19 techniques
 
 Select a name to open its 2D and 3D instructions, tuning values and checks. Numbers below are technique IDs. The [panel map](skills/speed-in-motion/references/combined.md#panel-map) shows where each one appears in the original grid.
@@ -62,7 +74,7 @@ Select a name to open its 2D and 3D instructions, tuning values and checks. Numb
 | [07 Object wake](skills/speed-in-motion/references/effects.md#07-object-wake) | [08 Momentum & skidding](skills/speed-in-motion/references/body.md#08-momentum--skidding) |
 | --- | --- |
 | ![The cube sends resting squares and circles into the air.](media/gallery/07-object-wake.gif) | ![The braking cube advances with a dust plume before settling.](media/gallery/08-momentum-skidding.gif) |
-| Follow one shape as the cube passes. | Watch the slide and the brake dust. |
+| Follow one shape as the cube passes. | Follow the contact mark and brake dust. The stop point stays fixed. |
 
 ### Chase view
 
@@ -174,7 +186,10 @@ Run from the repository root with Blender 5.2.3 LTS on your PATH. Choose a new o
 ```sh
 blender --background --factory-startup -noaudio --python-exit-code 1 --python tools/blender/side/build.py -- --output Speed-in-Motion.blend
 blender --background --factory-startup -noaudio --python-exit-code 1 --python tools/blender/combined/build.py -- --output Combined-2D-3D.blend
+blender --background --factory-startup -noaudio --python-exit-code 1 --python tools/blender/impact/build.py -- --output 01B-Impact-Absorption.blend
 ```
+
+Open `01B-Impact-Absorption.blend` for the paired landing. Scrub from contact on frame 37 to recovery on frame 50.
 
 Open `Speed-in-Motion.blend` for the four side views. In `Combined-2D-3D.blend`, the opening scene pairs each baseline with six cues. Scrub to frames 49 and 193 to see the pilot at 48 km/h during launch and braking. The eyes, brows and smile follow the same timing across each pair. Render with **F12** to include the compositor effects.
 

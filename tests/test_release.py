@@ -11,7 +11,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/speed-in-motion"
 COUNT = 19
-FEATURES = {"media/combined-2d.gif", "media/combined-3d.gif"}
+FEATURES = {"media/impact-absorption.gif", "media/combined-2d.gif", "media/combined-3d.gif"}
 
 
 def read(path):
@@ -53,6 +53,17 @@ class ReleaseTests(unittest.TestCase):
             data = (ROOT / path).read_bytes()
             self.assertTrue(data.startswith(b"GIF89a") and b"NETSCAPE2.0" in data, path)
             self.assertGreater(data.count(b"\x21\xf9\x04"), 1, path)
+
+    def test_visual_boundary(self):
+        body = read(SKILL / "references/body.md")
+        self.assertIn("01B Impact Absorption", body)
+        self.assertIn("movement-physics", body)
+        self.assertIn("04 Lateral Drift", body)
+        skid = body.split("## 08 Momentum & skidding")[1]
+        self.assertNotIn("b*dt", skid)
+        self.assertIn("stopping distance", skid)
+        self.assertIn("01B", read(SKILL / "SKILL.md"))
+        self.assertTrue((ROOT / "tools/blender/impact/build.py").is_file())
 
     def test_offline_demo(self):
         html = read(ROOT / "demo/index.html")

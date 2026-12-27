@@ -1,27 +1,27 @@
 ---
 name: speed-in-motion
-description: "Analyze and implement perceived speed, dashes and braking in games. Use for individual cues, Combined 2D, Combined 3D or the 21-panel speed study."
+description: "Design visual cues for perceived speed, braking, skids and landing compression in games. Use for the 21-panel study, combined views or 01B Impact Absorption."
 license: "MIT"
 metadata:
   author: "Unspecified"
-  version: "0.3"
+  version: "0.4"
 ---
 
 # Speed in Motion
 
 ## Activation Contract
 
-Use for a motion reference, a named speed technique or a request to make travel, acceleration, turning or braking feel different. Distinguish a perception problem from a request to change actual movement.
+Use for a motion reference, a named speed technique or a request to make travel, acceleration, turning or braking feel different. Read movement as input. Route changes to acceleration, friction, braking distance, lateral drift, rebound or launch velocity to `movement-physics`. If both are requested, tune the controller first and replay the resulting path for the visual treatment.
 
 ## Hard Rules
 
-- Keep timing, hitboxes, travel, aim and stopping distance intact unless the user requests a mechanical change. Respect reduced-motion preferences and existing camera ownership.
+- Keep timing, hitboxes, travel, aim and stopping distance intact when applying or removing the cue. Respect reduced-motion preferences and existing camera ownership.
 - Separate visible evidence from inferred causes and proposed settings. A still cannot establish timing.
 - Choose by projection and available controls. A 3D scene can use an orthographic camera.
 
 ## Decision Gates
 
-The study has **21 panels**. Keep the 19 individual technique IDs stable. For a panel number, use the [panel map](references/combined.md#panel-map) before opening a recipe. Treat a named combination as a request for its full layered example unless constraints rule out a layer.
+The original study has **21 panels**. The companion [01B Impact Absorption](references/body.md#01b-impact-absorption) is a landing variation of 01 Stretch, formerly Movement Physics 34. Keep it separate from the original panel count. Keep the 19 individual technique IDs stable. For a panel number, use the [panel map](references/combined.md#panel-map) before opening a recipe. Treat a named combination as a request for its full layered example unless constraints rule out a layer.
 
 | What to change | Open only the relevant recipes |
 | --- | --- |
