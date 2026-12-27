@@ -1,0 +1,50 @@
+name: Verify Speed in Motion
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check links, animated examples and archive contents
+        run: python3 -m unittest discover -s tests -v
+      - name: Check demo logic and the bundled offline page
+        run: |
+          npm ci
+          npm test
+          npm run test:browser
+          git diff --exit-code -- demo/index.html
+      - name: Install Blender 5.2.3 LTS in the runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          base=https://download.blender.org/release/Blender5.2
+          archive=blender-5.2.3-linux-x64.tar.xz
+          curl -fsSL --retry 3 "$base/$archive" -o "$archive"
+          curl -fsSL --retry 3 "$base/blender-5.2.3.sha256" -o checksums
+          awk -v f="$archive" '$2 == f || $2 == "*" f' checksums | sha256sum --check --strict
+          mkdir -p blender
+          tar -xf "$archive" -C blender --strip-components=1
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Build and reopen the Blender studies
+        run: python3 tests/run_blender.py
+      - name: Package the standalone skill
+        run: python3 tools/package_skill.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: speed-in-motion
+          path: dist/speed-in-motion.zip
+          if-no-files-found: error
+          archive: false

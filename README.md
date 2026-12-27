@@ -4,7 +4,17 @@
 
 > Inspired by [**Daniel Davis’s animated study of speed in games**](https://lnkd.in/p/dqAuU93s). His side-by-side examples show how a single visual cue can change the feel of a movement.
 
-**v0.3** · [21 animated examples](#21-animated-examples) · [Install](#install) · [Try a prompt](#try-a-prompt) · [Acknowledgments](#acknowledgments) · [MIT License](LICENSE)
+**v0.3** · [21 animated examples](#21-animated-examples) · [Play Slipstream](#interactive-demo) · [Blender](#blender-studies) · [Install](#install) · [Try a prompt](#try-a-prompt) · [Acknowledgments](#acknowledgments) · [MIT License](LICENSE)
+
+## Interactive demo
+
+Download [Slipstream](demo/index.html) with **Download raw file** or open `demo/index.html` from the extracted repository. The page runs offline in a WebGL 2 browser.
+
+Select a technique, pause with **P** and press **E** to compare the same instant with the effect on and off. Watch the speedometer while you switch. Choose **Combined 2D** or **Combined 3D** to see how cues work together.
+
+The lab lets you try all 19 cues. Its combined modes use all eight side-view cues or all eleven chase-view cues. Each Blender comparison isolates six cues on a fixed 64 m run.
+
+[Controls and source guide](demo/README.md)
 
 ## 21 animated examples
 
@@ -153,8 +163,24 @@ The skill asks Codex to inspect your movement controller, camera projection, ren
 
 With a project available, Codex can implement the selected cues using its existing tools. Without a project, the skill guides Codex toward portable pseudocode or animation keyframes. Support for specific effects depends on the engine and renderer.
 
-> **A useful comparison**  
+> **A useful comparison**
+>
 > Replay one input with effects on and off. If the dash lands earlier, the stopping point moves or an obstacle becomes harder to see, check the implementation before adding another effect.
+
+## Blender studies
+
+Run from the repository root with Blender 5.2.3 LTS on your PATH. Choose a new output filename for each build.
+
+```sh
+blender --background --factory-startup -noaudio --python-exit-code 1 --python tools/blender/side/build.py -- --output Speed-in-Motion.blend
+blender --background --factory-startup -noaudio --python-exit-code 1 --python tools/blender/combined/build.py -- --output Combined-2D-3D.blend
+```
+
+Open `Speed-in-Motion.blend` for the side study. In `Combined-2D-3D.blend`, compare the baseline with the layered version in each view. Scrub to frames 49 and 193 to compare acceleration and braking at the same speed. Render with **F12** to include the compositor effects.
+
+## Verification and packaging
+
+The [maintainer guide](tests/README.md) covers the demo, Blender checks and standalone ZIP. The [verification workflow](.github/workflows/verify.yml) runs these checks before packaging. Only `skills/speed-in-motion/` belongs in the installation.
 
 ## Acknowledgments
 
