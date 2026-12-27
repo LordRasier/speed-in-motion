@@ -46,7 +46,7 @@ Select a name to open its 2D and 3D instructions, tuning values and checks. Numb
 
 | [01 Stretch](skills/speed-in-motion/references/body.md#01-stretch) | [02 Motion blur](skills/speed-in-motion/references/effects.md#02-motion-blur) |
 | --- | --- |
-| ![A square stretches horizontally at speed and springs back as it slows.](media/gallery/01-stretch.gif) | ![The cube leaves a soft horizontal streak that vanishes at rest.](media/gallery/02-motion-blur.gif) |
+| ![The dark cube stretches horizontally at speed and springs back as it slows.](media/gallery/01-stretch.gif) | ![The cube leaves a soft horizontal streak that vanishes at rest.](media/gallery/02-motion-blur.gif) |
 | The cube gets longer and flatter at speed. | The trailing edge fades as the cube slows. |
 
 | [03 Secondary motion](skills/speed-in-motion/references/body.md#03-secondary-motion) | [04 Dust trail](skills/speed-in-motion/references/effects.md#04-dust-trail) |
@@ -176,7 +176,9 @@ blender --background --factory-startup -noaudio --python-exit-code 1 --python to
 blender --background --factory-startup -noaudio --python-exit-code 1 --python tools/blender/combined/build.py -- --output Combined-2D-3D.blend
 ```
 
-Open `Speed-in-Motion.blend` for the side study. In `Combined-2D-3D.blend`, compare the baseline with the layered version in each view. Scrub to frames 49 and 193 to compare acceleration and braking at the same speed. Render with **F12** to include the compositor effects.
+Open `Speed-in-Motion.blend` for the four side views. In `Combined-2D-3D.blend`, the opening scene pairs each baseline with six cues. Scrub to frames 49 and 193 to see the pilot at 48 km/h during launch and braking. The eyes, brows and smile follow the same timing across each pair. Render with **F12** to include the compositor effects.
+
+To inspect a single technique, switch to **Edit shots** and choose **T01–T19** in the scene selector. The scene numbers match the gallery above. T05 uses a wheel so you can follow the spokes. Compare T12 and T17–T19 with **T00**, the straight-road reference. These five scenes hold 48 km/h for four seconds. Watch what changes as the markings, walls or traffic move past the pilot.
 
 ## Verification and packaging
 
