@@ -6,7 +6,7 @@ Open [Slipstream](index.html) in a WebGL 2 browser. The demo runs locally. Three
 
 Auto drive demonstrates acceleration, cruising, braking and recovery. Select **Play run** to collect ten orange rings. In 3D, press Left or Right to change lanes. In 2D, press Up as the ring approaches. Hold Space to boost or Down to brake. The bottom controls accept touch and pointer input. The other vehicles are visual pace references.
 
-Use **Combined 3D** or **Combined 2D** to open the technique menu. The first eight examples use a side camera and the other eleven use a chase camera. The wheel is an isolated spin study. The combined side view keeps the cube as the main character.
+Use **Combined 3D** or **Combined 2D** to open the technique menu. The first eight examples use a side camera and the other eleven use a chase camera. The wheel is an isolated spin study. The combined side view keeps the original PlayerArt pilot as the main character.
 
 - **E** toggles the selected effects. Use it during a pause to compare the same instant.
 - **I** removes the scenery for a high-contrast study. Orange rings remain visible.

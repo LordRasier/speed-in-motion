@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { clamp, mix, lanes, spacing } from './game.mjs';
+import { Pilot } from './pilot.mjs';
 const { sin, cos, PI, abs, min, max, floor, pow } = Math,
   tau = 2 * PI;
 const rnd = (i) => {
@@ -217,26 +218,6 @@ function ribbon(scene, x0, x1, y, color, n = 154) {
     geo.attributes.position.needsUpdate = true;
   };
 }
-function makePlayer() {
-  const body = new T.Group();
-  const main = new T.Mesh(
-    boxGeo,
-    [0x242f3b, 0x202b37, 0x394553, 0x111820, 0x111920, 0x0d131a].map((c) => mat(c)),
-  );
-  body.add(main);
-  block(body, 0, 0.053, 0.505, 0.72, 0.23, 0.017, 0x303d49);
-  block(body, 0, 0.05, 0.515, 0.64, 0.15, 0.015, 0x050b12);
-  for (let i of [-1, 1]) {
-    block(body, 0.206 * i, 0.054, 0.53, 0.14, 0.075, 0.012, lime);
-    block(body, 0.504 * i, 0.05, 0, 0.012, 0.125, 0.64, lime);
-  }
-  block(body, 0, -0.38, 0.508, 0.82, 0.05, 0.018, 0x354452);
-  for (let i = 0; i < 3; i++) {
-    let dash = block(body, -0.18 + i * 0.18, 0.503, 0.05, 0.09, 0.014, 0.42, lime);
-    dash.rotation.y = -0.32;
-  }
-  return body;
-}
 function hoop() {
   const group = new T.Group();
   for (const [r, t, z, color] of [
@@ -279,7 +260,7 @@ export class Renderer {
     this.mist = new T.Fog(0xd4e7df, 41, 137);
     this.world = new T.Group();
     s.add(this.world);
-    this.standard = makePlayer();
+    this.standard = new Pilot();
     s.add(this.standard);
     this.inkCube = block(s, 0, 0, 0, 1, 1, 1, 0x07090c);
     this.actor = this.standard;
@@ -543,7 +524,7 @@ export class Renderer {
       b.fillRect(-sx * (0.44 + 1.3 * u), -sy, sx * (0.14 + 1.3 * u), sy);
       b.restore();
     }
-    if (fx(3)) {
+    if (this.ink && fx(3)) {
       const ax = px,
         ay = py - sy + 3;
       const tipX = ax + sin(g.antenna) * unit * 1.03,
@@ -555,7 +536,6 @@ export class Renderer {
       b.quadraticCurveTo(ax, ay - unit * 0.72, tipX, tipY);
       b.stroke();
       oval(b, tipX, tipY, 0.12 * unit, 0.12 * unit, '#14232b');
-      if (!this.ink) oval(b, tipX, tipY, 0.074 * unit, 0.074 * unit, '#cafa43');
     }
     a.visible = !wheel;
     if (wheel) {
@@ -591,6 +571,14 @@ export class Renderer {
     a.position.set(px - w / 2, h / 2 - py + sy * 0.5, 0);
     a.scale.set(sx, sy, unit);
     a.rotation.set(0, 0, -angle - (fx(8) ? g.skid * 0.22 : 0));
+    if (!this.ink && !wheel) {
+      a.rotation.z +=
+        (fx(1) ? -0.064 * g.boost : 0) +
+        (fx(3) ? 0.15 * g.antenna : 0) +
+        (fx(8) ? 0.072 * g.skid : 0);
+      a.pose(g, 0.88);
+      a.groundAt(h / 2 - py);
+    }
     for (let j = 0; j < 4; j++) {
       let m = this.rings[j],
         dx = (g.next + j * spacing(2) - g.d) * travelScale;
@@ -661,6 +649,10 @@ export class Renderer {
     a.scale.setScalar(cube);
     a.position.set(g.x, 0.73, 0);
     a.rotation.set(0, -g.lean * 0.17, -0.023 * g.lean);
+    if (!this.ink) {
+      a.pose(g, PI);
+      a.groundAt(0.015);
+    }
     this.shade.scale.set(1.22, 0.89, 1);
     this.shade.position.set(g.x - 0.19, 0.029, 0.02);
     this.shade.visible = true;

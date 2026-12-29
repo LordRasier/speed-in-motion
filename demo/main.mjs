@@ -54,6 +54,7 @@ function menu(open) {
   }
 }
 function description(n) {
+  if (n === 3 && renderer.ink) return 'The flexible antenna follows the cube with a delay.';
   return n > 0
     ? cues[n - 1][1]
     : 'Layer the effects for this view. Press E to compare the same run with the effects off.';
