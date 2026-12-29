@@ -11,6 +11,10 @@ python tests/run_blender.py
 python tools/package_skill.py
 ```
 
+## Film
+
+The Node test checks the original PlayerArt digest and all 23 animation timelines. The browser suite checks for a visible change from each selected treatment on identical motion. Use [the film guide](../film/README.md) to rebuild the videos and run the complete FFmpeg decode check.
+
 ## Offline demo
 
 [Simulation tests](demo/test.mjs) cover all 19 cues and both combined views. The [comparison](demo/compare.mjs) switches each cue on and off at a fixed moment and checks that the image changes while distance, speed and score stay the same. [Pixel checks](demo/pixels.mjs) cover the cube and wheel. [Play tests](demo/smoke.mjs) cover driving, controls and narrow layouts.
@@ -39,6 +43,6 @@ The [impact test](blender/verify_impact.py) checks the chart clock, identical fo
 
 ## Standalone ZIP
 
-[Release tests](test_release.py) check the guide links, animation previews, source files and archive contents. [The packager](../tools/package_skill.py) writes `dist/speed-in-motion.zip` from the skill instructions, license, agent metadata and seven references. It excludes the development tools, media, demo and tests.
+[Release tests](test_release.py) check the guide links, animation previews, source files and archive contents. [The packager](../tools/package_skill.py) writes `dist/speed-in-motion.zip` from the skill instructions, license, agent metadata and eleven references. The 14-file manifest rejects both missing and unexpected files. It excludes the development tools, media, demo and tests.
 
 The [workflow](../.github/workflows/verify.yml) checks the committed HTML against a fresh build and uploads the ZIP as a workflow artifact after the checks pass.

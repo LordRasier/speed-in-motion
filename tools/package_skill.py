@@ -7,9 +7,22 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/speed-in-motion"
 
 
+MANIFEST = (
+    "SKILL.md", "LICENSE", "agents/openai.yaml",
+    "references/body.md", "references/camera.md", "references/chase.md",
+    "references/combined.md", "references/dash.md", "references/effects.md",
+    "references/execution.md", "references/impact.md", "references/side.md",
+    "references/study.md", "references/world.md",
+)
+
+
 def package(destination):
-    paths = [SKILL / name for name in ("SKILL.md", "LICENSE", "agents/openai.yaml")]
-    paths.extend(sorted((SKILL / "references").glob("*.md")))
+    actual = {p.relative_to(SKILL).as_posix() for p in SKILL.rglob("*") if p.is_file()}
+    if actual != set(MANIFEST):
+        missing = sorted(set(MANIFEST) - actual)
+        extra = sorted(actual - set(MANIFEST))
+        raise SystemExit(f"Check skill manifest. Missing {missing}, unexpected {extra}")
+    paths = [SKILL / name for name in MANIFEST]
     contents = [(p.relative_to(SKILL.parent).as_posix(), p.read_bytes()) for p in paths]
     destination.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(destination, mode="w") as archive:

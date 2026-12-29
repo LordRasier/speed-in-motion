@@ -1,111 +1,126 @@
 # ![Speed in Motion by LordRasier](media/banner.png)
 
-**A Codex skill for making movement feel faster, heavier or more responsive in 2D and 3D games.**
+<div align="center">
 
-> Inspired by [**Daniel Davis’s animated study of speed in games**](https://lnkd.in/p/dqAuU93s). His side-by-side examples show how a single visual cue can change the feel of a movement.
+**Make a dash feel faster. Give a landing more weight. Keep the physics intact.**
 
-**v0.4** · [21 original examples](#21-animated-examples) · [Landing study](#01b-impact-absorption) · [Play Slipstream](#interactive-demo) · [Blender](#blender-studies) · [Install](#install) · [Try a prompt](#try-a-prompt) · [Acknowledgments](#acknowledgments) · [MIT License](LICENSE)
+A Codex skill for 2D and 3D games · [1.0.0](CHANGELOG.md)<br>
+**19 techniques** · **23 films at 60 fps**
 
-### What changes in this skill
+[**Install**](#install) · [Play demo](#interactive-demo) · [Compare](#same-run-different-feel) · [Gallery](#gallery) · [Blender](#blender-studies)
 
-Speed in Motion uses recorded movement to convey speed, inertia and impact. The controller keeps the same path, contact times and stopping distance. For mechanical tuning, use **Movement Physics** for 01 Ground Acceleration, 02 Ground Friction, 03 Active Braking and 04 Lateral Drift. Its measured slip can drive **08 Momentum & skidding** here.
+[![The gray pilot turns from the camera, accelerates between two lighthouses, jumps for a gold relay and brakes on the finish stripe.](media/switchback-preview.gif)](media/Switchback.mp4)
 
-## Interactive demo
+[**▶ Switchback · 9 s · 60 fps**](media/Switchback.mp4) · [Source](film/README.md) · [Pilot](media/player-reference.png)
 
-Download [Slipstream](demo/index.html) with **Download raw file** or open `demo/index.html` from the extracted repository. The page runs offline in a WebGL 2 browser.
+</div>
 
-Select a technique, pause with **P** and press **E** to compare the same instant with the effect on and off. Watch the speedometer while you switch. Choose **Combined 2D** or **Combined 3D** to see how cues work together.
+Watch the arch as the pilot pulls away. The lens widens and the camera falls back. At **4.40 s**, the cube catches the gold relay. Half a second later the shell compresses against the track. Stay for the wink at the finish line.
 
-The lab lets you try all 19 cues. Its combined modes use all eight side-view cues or all eleven chase-view cues. Each Blender comparison isolates six cues on a fixed 64 m run.
+The pilot comes from [Camera Techniques](https://github.com/LordRasier/Camera-Techniques). Both projects use the [same mesh](film/player.json) and facial controls.
 
-[Controls and source guide](demo/README.md)
+## Same run, different feel
 
-## 21 animated examples
-
-Start with the two comparisons, then [explore the 19 techniques](#explore-the-19-techniques) one at a time. Each pair follows the same 64 m run in four seconds, reaching 96 km/h. The left side shows the baseline. The right side adds six visual cues.
-
-For a text-only walkthrough, see the [panel-by-panel study](skills/speed-in-motion/references/study.md).
+**Which side looks faster?** Both pilots cover **64 m in 4 seconds** and peak at **96 km/h**. The right side adds six visual cues. Check the counters when the pilot brakes, then select a preview to watch at 60 fps.
 
 ### Combined 2D
 
-![Two side views of the same run. On the right the cube stretches as it launches, trails dust and compresses as it brakes.](media/combined-2d.gif)
+[![At launch the right pilot stretches and kicks up dust. Both views stop at the 64 m mark.](media/combined-2d.gif)](media/clips/combined-2d.mp4)
 
-Watch the cube itself as it accelerates. Its solid body widens before the trail grows. When the cube brakes, the antenna swings forward and the camera lets the cube move ahead in the frame.
-
-[Panel 09 · Build the 2D example](skills/speed-in-motion/references/combined.md#combined-2d) · Stretch, motion blur, secondary motion, dust trail, foreground motion and skidding.
+**[Panel 09 · Side view](skills/speed-in-motion/references/side.md)** · At **0.80 s** the shell is 33% wider. Watch the gaze and lean follow the acceleration. During braking the pilot slips ahead in the frame as the camera catches up. Dust stays on the road.
 
 ### Combined 3D
 
-![Two chase views of a cube on a winding road. On the right the view widens and banks, with subtle vibration, streaks and soft roadside posts.](media/combined-3d.gif)
+[![The same bend in two chase views. The right frame banks and widens while roadside posts soften.](media/combined-3d.gif)](media/clips/combined-3d.mp4)
 
-Follow the horizon through a bend. The slow tilt follows the turn. The quicker vibration fades as the cube slows. Compare the width of the view and the distance between the camera and the cube.
+**[Panel 21 · Chase view](skills/speed-in-motion/references/chase.md)** · Follow one post from the horizon to the edge. Field of view and follow distance change together. A gentle bank follows the bend, with faster vibration and tapered lines at the edges.
 
-[Panel 21 · Build the 3D example](skills/speed-in-motion/references/combined.md#combined-3d) · Dynamic FOV, camera lag, radial streaks, dynamic camera shake, camera banking and peripheral blur.
+### 01B Impact Absorption
 
-## 01B Impact Absorption
+[![Two pilots drop onto identical pads. The right shell spreads around the planted contact point and recovers.](media/impact-absorption.gif)](media/clips/01B-impact-absorption.mp4)
 
-A companion to [01 Stretch](skills/speed-in-motion/references/body.md#01-stretch), previously Movement Physics 34. This additional Blender example sits outside the original 21-panel study and the Slipstream driving demo.
+**[Landing study](skills/speed-in-motion/references/impact.md)** · Both pilots touch down at **1.20 s**. Pause at **1.37 s** and compare shell height with the contact point. This companion to [01 Stretch](skills/speed-in-motion/references/body.md#01-stretch) sits outside the original 21 panels. For a physical rebound, use Movement Physics 35.
 
-![Two matching drops. The lower shell briefly compresses while both pilots follow the same foot path.](media/impact-absorption.gif)
+## Gallery
 
-Both pilots touch down at 1.20 s. Watch the lower silhouette at 1.37 s. Its height changes while the floor contact stays fixed. [Build the visual response](skills/speed-in-motion/references/body.md#01b-impact-absorption). For a physical rebound, use Movement Physics 35.
+Select a technique for its 2D and 3D recipes or open its **MP4** for 60 fps playback. The [panel map](skills/speed-in-motion/references/combined.md#panel-map) connects these technique numbers to [Daniel Davis’s animated study](https://lnkd.in/p/dqAuU93s). The [text guide](skills/speed-in-motion/references/study.md) describes each panel.
 
-## Explore the 19 techniques
+<details>
+<summary><strong>01–04 · Shape and trails</strong></summary>
 
-Select a name to open its 2D and 3D instructions, tuning values and checks. Numbers below are technique IDs. The [panel map](skills/speed-in-motion/references/combined.md#panel-map) shows where each one appears in the original grid.
-
-### Side view
-
-| [01 Stretch](skills/speed-in-motion/references/body.md#01-stretch) | [02 Motion blur](skills/speed-in-motion/references/effects.md#02-motion-blur) |
+| [01 Stretch](skills/speed-in-motion/references/body.md#01-stretch) · [MP4](media/clips/01-stretch.mp4) | [02 Motion blur](skills/speed-in-motion/references/effects.md#02-motion-blur) · [MP4](media/clips/02-motion-blur.mp4) |
 | --- | --- |
 | ![The dark cube stretches horizontally at speed and springs back as it slows.](media/gallery/01-stretch.gif) | ![The cube leaves a soft horizontal streak that vanishes at rest.](media/gallery/02-motion-blur.gif) |
 | The cube gets longer and flatter at speed. | The trailing edge fades as the cube slows. |
 
-| [03 Secondary motion](skills/speed-in-motion/references/body.md#03-secondary-motion) | [04 Dust trail](skills/speed-in-motion/references/effects.md#04-dust-trail) |
+| [03 Secondary motion](skills/speed-in-motion/references/body.md#03-secondary-motion) · [MP4](media/clips/03-secondary-motion.mp4) | [04 Dust trail](skills/speed-in-motion/references/effects.md#04-dust-trail) · [MP4](media/clips/04-dust-trail.mp4) |
 | --- | --- |
-| ![An antenna bends backward on launch and swings forward under braking.](media/gallery/03-secondary-motion.gif) | ![Puffs of dust rise from the track behind the cube as it travels.](media/gallery/04-dust-trail.gif) |
-| The antenna tip lags behind its base. | Fine dust hangs above heavier grains. |
+| ![The pilot leans back and shifts its gaze as it accelerates, then tips forward under braking.](media/gallery/03-secondary-motion.gif) | ![Puffs of dust rise from the track behind the cube as it travels.](media/gallery/04-dust-trail.gif) |
+| The eyes and shell follow acceleration with a short delay. | Fine dust hangs above heavier grains. |
 
-| [05 Rotational smearing](skills/speed-in-motion/references/body.md#05-rotational-smearing) | [06 Foreground motion](skills/speed-in-motion/references/world.md#06-foreground-motion) |
+</details>
+
+<details>
+<summary><strong>05–08 · Rotation and contact</strong></summary>
+
+| [05 Rotational smearing](skills/speed-in-motion/references/body.md#05-rotational-smearing) · [MP4](media/clips/05-rotational-smearing.mp4) | [06 Foreground motion](skills/speed-in-motion/references/world.md#06-foreground-motion) · [MP4](media/clips/06-foreground-motion.mp4) |
 | --- | --- |
 | ![Spinning green spokes sweep into arcs inside a sharp black rim.](media/gallery/05-rotational-smearing.gif) | ![Stripes on the near rail pass faster than the track markings.](media/gallery/06-foreground-motion.gif) |
 | Compare the spokes with the sharp rim. | The rail scrolls faster than the track. |
 
-| [07 Object wake](skills/speed-in-motion/references/effects.md#07-object-wake) | [08 Momentum & skidding](skills/speed-in-motion/references/body.md#08-momentum--skidding) |
+| [07 Object wake](skills/speed-in-motion/references/effects.md#07-object-wake) · [MP4](media/clips/07-object-wake.mp4) | [08 Momentum & skidding](skills/speed-in-motion/references/body.md#08-momentum--skidding) · [MP4](media/clips/08-momentum-skidding.mp4) |
 | --- | --- |
-| ![The cube sends resting squares and circles into the air.](media/gallery/07-object-wake.gif) | ![The braking cube advances with a dust plume before settling.](media/gallery/08-momentum-skidding.gif) |
-| Follow one shape as the cube passes. | Follow the contact mark and brake dust. The stop point stays fixed. |
+| ![The cube sends resting scraps into the air.](media/gallery/07-object-wake.gif) | ![The braking cube advances with a dust plume before settling.](media/gallery/08-momentum-skidding.gif) |
+| Watch the orange and green scraps spin up after the pilot passes. | Follow the contact mark and brake dust. The stop point stays fixed. |
 
-### Chase view
+</details>
 
-| [09 Low camera](skills/speed-in-motion/references/camera.md#09-low-camera) | What to watch |
+<details>
+<summary><strong>09–13 · Chase distance, perspective and rhythm</strong></summary>
+
+| [09 Low camera](skills/speed-in-motion/references/camera.md#09-low-camera) · [MP4](media/clips/09-low-camera.mp4) | What to watch |
 | --- | --- |
 | ![The viewpoint drops closer to the asphalt as speed rises.](media/gallery/09-low-camera.gif) | Watch the roof disappear as the camera drops toward the road. Compare the same markings when the cube stops and the camera rises again. |
 
-| [10 Dynamic FOV](skills/speed-in-motion/references/camera.md#10-dynamic-fov) | [11 Camera lag](skills/speed-in-motion/references/camera.md#11-camera-lag) |
+| [10 Dynamic FOV](skills/speed-in-motion/references/camera.md#10-dynamic-fov) · [MP4](media/clips/10-dynamic-fov.mp4) | [11 Camera lag](skills/speed-in-motion/references/camera.md#11-camera-lag) · [MP4](media/clips/11-camera-lag.mp4) |
 | --- | --- |
 | ![The view widens as the cube accelerates and narrows as it brakes.](media/gallery/10-dynamic-fov.gif) | ![The cube pulls away from the camera before the camera catches up.](media/gallery/11-camera-lag.gif) |
-| The cube shrinks but stays centered. | The gap grows. The mountains stay put. |
+| Both the far arch and the pilot shrink in frame. | The camera falls back at a fixed lens angle. |
 
-| [12 Progressive spacing](skills/speed-in-motion/references/world.md#12-progressive-spacing) | [13 Radial streaks](skills/speed-in-motion/references/effects.md#13-radial-streaks) |
+| [12 Progressive spacing](skills/speed-in-motion/references/world.md#12-progressive-spacing) · [MP4](media/clips/12-progressive-spacing.mp4) | [13 Radial streaks](skills/speed-in-motion/references/effects.md#13-radial-streaks) · [MP4](media/clips/13-radial-streaks.mp4) |
 | --- | --- |
 | ![Green road markings pass in increasingly close groups at 48 km/h.](media/gallery/12-progressive-spacing.gif) | ![Thin lines fan out near the frame edges while the center stays clear.](media/gallery/13-radial-streaks.gif) |
 | Green marks pass faster as gaps shrink. | Follow the lines out toward the edges. |
 
-| [14 Dynamic camera shake](skills/speed-in-motion/references/camera.md#14-dynamic-camera-shake) | [15 Camera banking](skills/speed-in-motion/references/camera.md#15-camera-banking) |
+</details>
+
+<details>
+<summary><strong>14–19 · Banking, scenery and traffic</strong></summary>
+
+| [14 Dynamic camera shake](skills/speed-in-motion/references/camera.md#14-dynamic-camera-shake) · [MP4](media/clips/14-dynamic-camera-shake.mp4) | [15 Camera banking](skills/speed-in-motion/references/camera.md#15-camera-banking) · [MP4](media/clips/15-camera-banking.mp4) |
 | --- | --- |
 | ![The whole road and cube vibrate at speed, then settle as the cube slows.](media/gallery/14-dynamic-camera-shake.gif) | ![The horizon tilts into each bend and levels on the straight.](media/gallery/15-camera-banking.gif) |
-| The horizon shakes. The display stays still. | The skyline tilts through each bend. |
+| The road vibrates beneath the steady speed display. | The skyline tilts through each bend. |
 
-| [16 Peripheral blur](skills/speed-in-motion/references/effects.md#16-peripheral-blur) | [17 Environmental compression](skills/speed-in-motion/references/world.md#17-environmental-compression) |
+| [16 Peripheral blur](skills/speed-in-motion/references/effects.md#16-peripheral-blur) · [MP4](media/clips/16-peripheral-blur.mp4) | [17 Environmental compression](skills/speed-in-motion/references/world.md#17-environmental-compression) · [MP4](media/clips/17-environmental-compression.mp4) |
 | --- | --- |
 | ![Fast roadside posts soften near the edges while the cube stays sharp.](media/gallery/16-peripheral-blur.gif) | ![Tall walls narrow the corridor and then open out again at a fixed speed.](media/gallery/17-environmental-compression.gif) |
 | Track one post from the center to the edge. | The walls close in around the same lane. |
 
-| [18 Relative velocity](skills/speed-in-motion/references/world.md#18-relative-velocity) | [19 Oncoming traffic](skills/speed-in-motion/references/world.md#19-oncoming-traffic) |
+| [18 Relative velocity](skills/speed-in-motion/references/world.md#18-relative-velocity) · [MP4](media/clips/18-relative-velocity.mp4) | [19 Oncoming traffic](skills/speed-in-motion/references/world.md#19-oncoming-traffic) · [MP4](media/clips/19-oncoming-traffic.mp4) |
 | --- | --- |
-| ![A black cube catches and overtakes a slower blue car in the next lane.](media/gallery/18-relative-velocity.gif) | ![Orange cars face the cube and sweep past in the opposite lane.](media/gallery/19-oncoming-traffic.gif) |
+| ![The gray pilot catches and overtakes a slower blue car in the next lane.](media/gallery/18-relative-velocity.gif) | ![Orange cars face the cube and sweep past in the opposite lane.](media/gallery/19-oncoming-traffic.gif) |
 | The cube gains on the slower blue car. | Compare the closing speed with the blue car. |
+
+</details>
+
+## Interactive demo
+
+Open [Slipstream](demo/index.html) and choose **Download raw file** on GitHub. Open the downloaded HTML in a WebGL 2 browser. The demo runs offline.
+
+Try **08 Momentum & skidding**. Pause with **P** during braking, then press **E** to toggle the effect. Compare the pilot’s angle with the marks on the road. The [controls and source guide](demo/README.md) covers driving, jumps and the high-contrast study.
+
+Slipstream lets you explore all 19 cues. The combined modes activate all eight side-view or eleven chase-view cues. The two paired films above isolate six cues each.
 
 ## Install
 
@@ -165,7 +180,7 @@ A side-view character can stretch briefly along its direction of travel. A rigid
 | 110 ms | Release | 105.6% | 1.93% |
 | 200 ms | Rest | 100% | 0% |
 
-¹ Relative to the shorter viewport dimension. These are starting values from the [worked example](skills/speed-in-motion/references/execution.md#example-request).
+¹ Relative to the shorter viewport dimension. These are starting values from the [worked example](skills/speed-in-motion/references/dash.md).
 
 For the character, anchor the feet and scale the perpendicular axis by the reciprocal of the stretch. For the vehicle, keep the center clear so the player can see the next obstacle. In either case, replay the same input and check the final position and hit timing.
 
@@ -180,6 +195,8 @@ With a project available, Codex can implement the selected cues using its existi
 > Replay one input with effects on and off. If the dash lands earlier, the stopping point moves or an obstacle becomes harder to see, check the implementation before adding another effect.
 
 ## Blender studies
+
+The editable Blender studies preserve the original framing experiments. Their side view uses an antenna to illustrate lag. The new [Switchback renderer](film/README.md) uses the original PlayerArt mesh, facial animation and body lean.
 
 Run from the repository root with Blender 5.2.3 LTS on your PATH. Choose a new output filename for each build.
 
@@ -197,7 +214,7 @@ To inspect a single technique, switch to **Edit shots** and choose **T01–T19**
 
 ## Verification and packaging
 
-The [maintainer guide](tests/README.md) covers the demo, Blender checks and standalone ZIP. The [verification workflow](.github/workflows/verify.yml) runs these checks before packaging. Only `skills/speed-in-motion/` belongs in the installation.
+See [film verification](film/README.md#rebuild-from-the-repository-root) for the 23 MP4s. The [maintainer guide](tests/README.md) covers the demo, Blender checks and standalone ZIP. The [verification workflow](.github/workflows/verify.yml) runs these checks before packaging. Only `skills/speed-in-motion/` belongs in the installation.
 
 ## Acknowledgments
 
@@ -205,7 +222,7 @@ Special thanks to **Daniel Davis** for [the original LinkedIn post and animated 
 
 One detail worth revisiting is the row of small marks along the ground. They give your eye a way to measure travel even when the camera holds the subject still. That simple choice inspired the road markings and speed displays in this gallery.
 
-The animations here were drawn and animated specifically for this project. The skill builds on Davis’s examples with engine-independent recipes, separate 2D and 3D guidance and checks you can run in your own game. [See the original study and thank Daniel on LinkedIn](https://lnkd.in/p/dqAuU93s).
+The films use original animation and the shared LordRasier pilot. The skill builds on Davis’s examples with engine-independent recipes, separate 2D and 3D guidance and checks you can run in your own game. [See the original study and thank Daniel on LinkedIn](https://lnkd.in/p/dqAuU93s).
 
 ## License
 
